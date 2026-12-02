@@ -1,0 +1,22 @@
+{
+  "name": "@circle/mcp",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Circle MCP over Streamable HTTP. Hands a triage finding to someone who can edit.",
+  "type": "module",
+  "bin": {
+    "circle-mcp": "./src/main.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "node --watch --experimental-strip-types src/main.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --experimental-strip-types --test 'test/**/*.check.ts'"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.9.3"
+  }
+}

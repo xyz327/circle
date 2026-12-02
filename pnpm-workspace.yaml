@@ -1,0 +1,12 @@
+packages:
+  - "packages/*"
+
+allowBuilds:
+  '@google/genai': false
+  esbuild: true
+  protobufjs: false
+
+onlyBuiltDependencies: []
+
+storeDir: ./.pnpm-store
+verifyDepsBeforeRun: false

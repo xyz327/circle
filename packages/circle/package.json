@@ -1,0 +1,24 @@
+{
+  "name": "@circle/app",
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "circle": "./src/main.ts"
+  },
+  "scripts": {
+    "dev": "node --watch --experimental-strip-types src/main.ts gateway",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --experimental-strip-types --test 'test/**/*.check.ts'"
+  },
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "^1.5.0",
+    "@circle/channel-core": "workspace:*",
+    "@circle/channel-feishu": "workspace:*",
+    "@circle/mcp": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "typescript": "^5.9.3"
+  }
+}

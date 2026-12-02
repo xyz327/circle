@@ -1,0 +1,25 @@
+{
+  "name": "circle",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@11.2.2",
+  "scripts": {
+    "circle": "node --experimental-strip-types packages/circle/src/main.ts",
+    "dev": "pnpm --parallel --filter @circle/app --filter @circle/console dev",
+    "dev:gateway": "pnpm circle gateway",
+    "dev:console": "pnpm --filter @circle/console dev",
+    "gateway": "pnpm dev:gateway",
+    "console:dev": "pnpm dev:console",
+    "build": "pnpm --filter @circle/console build",
+    "console:build": "pnpm build",
+    "typecheck": "pnpm -r --parallel run typecheck",
+    "lint": "pnpm --filter @circle/console lint",
+    "test": "pnpm -r test",
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "circle:status": "pnpm circle status",
+    "circle:logs": "pnpm circle logs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "run.queued": "排队中…",
+  "run.started": "已开始",
+  "run.thinking": "思考中…",
+  "run.replying": "正在回复…",
+  "run.tool": "正在调用工具: {name}…",
+  "run.toolDone": "工具完成: {name}",
+  "run.fallback": "正在回落至: {model}…",
+  "run.cancelled": "已取消。",
+
+  "new.done": "已开启新会话",
+  "new.doneNamed": "已开启新会话: {name}",
+
+  "error.launchFail": "pi 启动失败",
+  "error.runFail": "执行失败",
+  "error.newFail": "新建会话失败",
+  "error.timeout": "处理超时。",
+  "content.empty": "（无内容）",
+
+  "cmd.desc": "管理渠道桥接",
+
+  "bridge.notConfigured": "尚未配置飞书。运行 circle setup，或把 appId/appSecret 写入 {path}",
+  "bridge.alreadyRunning": "桥接已在运行",
+  "bridge.statusConnected": "已连接",
+  "bridge.started": "桥接已启动",
+  "bridge.startFailed": "启动失败: {err}",
+  "bridge.notRunning": "桥接未运行",
+  "bridge.stopped": "桥接已停止",
+
+  "status.label": "状态",
+  "status.running": "运行中",
+  "status.stopped": "未运行",
+  "status.chats": "活跃会话: {sessions}，进行中: {active}",
+
+  "sessions.notRunning": "桥接未运行",
+  "sessions.summary": "活跃会话(内存): {sessions}，进行中: {active}",
+
+  "debug.empty": "暂无日志",
+
+  "autostart.result": "自动启动: {state}",
+  "toggle.on": "开",
+  "toggle.off": "关",
+
+  "setup.unavailable": "当前模式不支持交互配置",
+  "setup.saveTo": "保存到:",
+  "setup.saved": "已保存到 {path}",
+
+  "reset.confirmTitle": "重置配置?",
+  "reset.confirmBody": "将清空项目级配置文件。",
+  "reset.done": "已重置项目配置",
+
+  "attach.groupForbidden": "群不能 Attach 到其他会话。",
+  "attach.notCoding": "不能 Attach 到群会话。",
+  "attach.missing": "没有 {key} 对应的会话。",
+  "attach.done": "已 Attach 到 {key}。"
+}

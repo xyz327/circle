@@ -1,0 +1,56 @@
+{
+  "run.queued": "queued…",
+  "run.started": "started",
+  "run.thinking": "thinking…",
+  "run.replying": "replying…",
+  "run.tool": "running tool: {name}…",
+  "run.toolDone": "tool done: {name}",
+  "run.fallback": "falling back to: {model}…",
+  "run.cancelled": "Cancelled.",
+
+  "new.done": "Started a new session.",
+  "new.doneNamed": "Started a new session: {name}",
+
+  "error.launchFail": "Failed to launch pi",
+  "error.runFail": "Run failed",
+  "error.newFail": "Failed to start a new session",
+  "error.timeout": "Request timed out.",
+  "content.empty": "(no content)",
+
+  "cmd.desc": "Manage the channel bridge",
+
+  "bridge.notConfigured": "Feishu is not configured. Run circle setup, or write appId/appSecret to {path}",
+  "bridge.alreadyRunning": "Bridge already running.",
+  "bridge.statusConnected": "connected",
+  "bridge.started": "Bridge started.",
+  "bridge.startFailed": "Start failed: {err}",
+  "bridge.notRunning": "Bridge is not running.",
+  "bridge.stopped": "Bridge stopped.",
+
+  "status.label": "Status",
+  "status.running": "running",
+  "status.stopped": "stopped",
+  "status.chats": "chats: {sessions}, running: {active}",
+
+  "sessions.notRunning": "Bridge not running.",
+  "sessions.summary": "Live sessions: {sessions}, running: {active}",
+
+  "debug.empty": "No logs yet.",
+
+  "autostart.result": "autoStart: {state}",
+  "toggle.on": "on",
+  "toggle.off": "off",
+
+  "setup.unavailable": "Interactive setup unavailable in this mode.",
+  "setup.saveTo": "Save to:",
+  "setup.saved": "Saved to {path}",
+
+  "reset.confirmTitle": "Reset config?",
+  "reset.confirmBody": "This clears the project-level config file.",
+  "reset.done": "Project config reset.",
+
+  "attach.groupForbidden": "Groups cannot attach to another session.",
+  "attach.notCoding": "Cannot attach onto a group session.",
+  "attach.missing": "No session for {key}.",
+  "attach.done": "Attached to {key}."
+}
