@@ -292,7 +292,7 @@ export function SettingsView({ onSaved }: { onSaved: () => void }) {
         <div>
           <div className="flex items-center gap-2">
             <Settings className="size-5 text-emerald-400" />
-            <PageTitle>系统配置 (Settings)</PageTitle>
+            <PageTitle>系统配置</PageTitle>
           </div>
           <PageLede>
             {cfg.path ? `配置文件: ${cfg.path}` : "写入 ~/.circle/config.json"}。保存后自动重连配置的 Channel。

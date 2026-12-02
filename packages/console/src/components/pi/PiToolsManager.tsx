@@ -297,7 +297,7 @@ export function PiToolsManager({ snap, onRefresh }: PiToolsManagerProps) {
               <ShieldCheck className="size-4" />
               只读工具类 (Read Class)
             </div>
-            <p className="text-[11px] text-muted leading-relaxed">
+            <p className="text-2xs text-muted leading-relaxed">
               包含 <code>read</code>、<code>grep</code>、<code>find</code>、<code>ls</code>。属于只读安全白名单，无副作用，无需人工二次审批，在飞书群聊与私聊均无限制运行。
             </p>
           </div>
@@ -308,7 +308,7 @@ export function PiToolsManager({ snap, onRefresh }: PiToolsManagerProps) {
               <ShieldAlert className="size-4" />
               变更工具类 (Mutating Class)
             </div>
-            <p className="text-[11px] text-muted leading-relaxed">
+            <p className="text-2xs text-muted leading-relaxed">
               包含 <code>bash</code>、<code>write</code>、<code>edit</code>。没单独保存的飞书绑定继承下方全局策略；绑定里的 <code>tools.json</code> 仍然优先。
             </p>
           </div>
@@ -319,7 +319,7 @@ export function PiToolsManager({ snap, onRefresh }: PiToolsManagerProps) {
               <BarChart3 className="size-4" />
               富交互组件 (Presentation Class)
             </div>
-            <p className="text-[11px] text-muted leading-relaxed">
+            <p className="text-2xs text-muted leading-relaxed">
               包含 <code>present_chart</code> 与 <code>present_table</code>。Circle 专有工具，向通道回复原生折线图、柱状图、饼图与结构化表格，避免模型吐出易损坏的卡片 JSON。
             </p>
           </div>
@@ -354,9 +354,9 @@ export function PiToolsManager({ snap, onRefresh }: PiToolsManagerProps) {
               刷新
             </Button>
           </div>
-          {blocksError ? <p className="text-[11px] text-rose-300">{blocksError}</p> : null}
+          {blocksError ? <p className="text-2xs text-destructive">{blocksError}</p> : null}
           {blocks.length === 0 && !blocksError ? (
-            <p className="text-[11px] text-muted">还没有阻断记录。Agent 下次撞上白名单后会出现在这里。</p>
+            <p className="text-2xs text-muted">还没有阻断记录。Agent 下次撞上白名单后会出现在这里。</p>
           ) : (
             <div className="max-h-64 space-y-2 overflow-auto">
               {blocks.map((row, index) => {
@@ -365,26 +365,26 @@ export function PiToolsManager({ snap, onRefresh }: PiToolsManagerProps) {
                 <div key={`${row.at}-${index}`} className="rounded-md border border-border/60 bg-black/30 p-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <code className="text-xs font-bold text-amber-300">{row.blocked || "bash"}</code>
-                    <span className="text-[10px] text-muted">
+                    <span className="text-3xs text-muted">
                       {row.scope === "group" ? "群聊" : "私聊"} · {new Date(row.at).toLocaleString()}
                     </span>
                   </div>
-                  <p className="mt-1 break-all font-mono text-[11px] text-foreground/80">
+                  <p className="mt-1 break-all font-mono text-2xs text-foreground/80">
                     {row.command}
                     {row.commandTruncated ? <span className="text-muted"> …（已截断）</span> : null}
                   </p>
                   <div className="mt-1.5 flex items-center justify-between gap-2">
-                    <p className="text-[11px] text-muted">{row.reason}</p>
+                    <p className="text-2xs text-muted">{row.reason}</p>
                     {canAllow ? (
                       <button
                         type="button"
                         onClick={() => allowBlocked(row.blocked, canAllow)}
-                        className="shrink-0 text-[11px] text-emerald-300 hover:text-emerald-200"
+                        className="shrink-0 text-2xs text-emerald-300 hover:text-emerald-200"
                       >
                         加入放行
                       </button>
                     ) : (
-                      <span className="shrink-0 text-[11px] text-rose-300/80">危险命令，不能放行</span>
+                      <span className="shrink-0 text-2xs text-destructive/80">危险命令，不能放行</span>
                     )}
                   </div>
                 </div>
@@ -404,7 +404,7 @@ export function PiToolsManager({ snap, onRefresh }: PiToolsManagerProps) {
               <FileSearch className="size-3.5 text-sky-400" />
               只读检索工具 (Read-class Tools)
             </span>
-            <span className="text-[10px] text-muted">群聊与私聊均无副作用可用</span>
+            <span className="text-3xs text-muted">群聊与私聊均无副作用可用</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
@@ -418,11 +418,11 @@ export function PiToolsManager({ snap, onRefresh }: PiToolsManagerProps) {
                         <code className="font-mono text-xs font-bold text-foreground bg-black/40 px-1.5 py-0.5 rounded">
                           {t.name}
                         </code>
-                        <Badge className="bg-sky-500/10 text-sky-400 border-sky-500/20 text-[9px] py-0 px-1.5">
+                        <Badge className="bg-sky-500/10 text-sky-400 border-sky-500/20 text-3xs py-0 px-1.5">
                           只读安全
                         </Badge>
                       </div>
-                      <p className="text-[11px] text-muted leading-relaxed">{t.description}</p>
+                      <p className="text-2xs text-muted leading-relaxed">{t.description}</p>
                     </div>
                     <Switch checked={isChecked} onCheckedChange={() => toggleTool(t.name)} />
                   </CardBody>
@@ -439,7 +439,7 @@ export function PiToolsManager({ snap, onRefresh }: PiToolsManagerProps) {
               <Terminal className="size-3.5 text-amber-400" />
               变更与执行工具 (Mutating Tools)
             </span>
-            <span className="text-[10px] text-amber-400 font-mono">
+            <span className="text-3xs text-amber-400 font-mono">
               飞书需卡片审批 · 群聊放行技能白名单
             </span>
           </div>
@@ -455,11 +455,11 @@ export function PiToolsManager({ snap, onRefresh }: PiToolsManagerProps) {
                         <code className="font-mono text-xs font-bold text-foreground bg-black/40 px-1.5 py-0.5 rounded">
                           {t.name}
                         </code>
-                        <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20 text-[9px] py-0 px-1.5">
+                        <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/20 text-3xs py-0 px-1.5">
                           需授权
                         </Badge>
                       </div>
-                      <p className="text-[11px] text-muted leading-relaxed">{t.description}</p>
+                      <p className="text-2xs text-muted leading-relaxed">{t.description}</p>
                     </div>
                     <Switch checked={isChecked} onCheckedChange={() => toggleTool(t.name)} />
                   </CardBody>
@@ -476,7 +476,7 @@ export function PiToolsManager({ snap, onRefresh }: PiToolsManagerProps) {
               <BarChart3 className="size-3.5 text-purple-400" />
               Circle 专有可视化工具 (Presentation Tools)
             </span>
-            <span className="text-[10px] text-muted">飞书原生图表与数据表格渲染</span>
+            <span className="text-3xs text-muted">飞书原生图表与数据表格渲染</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
@@ -490,11 +490,11 @@ export function PiToolsManager({ snap, onRefresh }: PiToolsManagerProps) {
                         <code className="font-mono text-xs font-bold text-foreground bg-black/40 px-1.5 py-0.5 rounded">
                           {t.name}
                         </code>
-                        <Badge className="bg-purple-500/10 text-purple-400 border-purple-500/20 text-[9px] py-0 px-1.5">
+                        <Badge className="bg-purple-500/10 text-purple-400 border-purple-500/20 text-3xs py-0 px-1.5">
                           Circle 专有
                         </Badge>
                       </div>
-                      <p className="text-[11px] text-muted leading-relaxed">{t.description}</p>
+                      <p className="text-2xs text-muted leading-relaxed">{t.description}</p>
                     </div>
                     <Switch checked={isChecked} onCheckedChange={() => toggleTool(t.name)} />
                   </CardBody>

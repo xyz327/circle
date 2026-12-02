@@ -63,6 +63,16 @@ pnpm check      # typecheck, lint, test
 
 Tests use the built-in `node --test` runner. See `docs/adr/` for the decisions behind the design and `docs/glossary.md` for the vocabulary.
 
+## Documentation
+
+| Document | Contents |
+|---|---|
+| [CLI](docs/cli.md) | Commands, ports, and the task MCP |
+| [Configuration](docs/configuration.md) | `~/.circle/` layout, config fields, environment variables |
+| [Glossary](docs/glossary.md) | The vocabulary, from Operator and Session down to download tokens |
+| [Add a channel](docs/add-channel.md) | What a new channel must implement, and which files to touch |
+| [Decisions](docs/adr/) | Architecture decision records |
+
 ## Scope
 
 This is a personal project built for one Operator on one Mac. Channels are not a plugin registry yet: Feishu is wired directly into the Gateway, and adding another channel means editing it (see `docs/add-channel.md`).

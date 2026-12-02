@@ -523,7 +523,7 @@ export function FeishuBindingsManager({
   return (
     <div className="rounded-xl border border-border/80 bg-card/40 overflow-hidden shadow-xs">
       {/* Top Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 p-4 bg-[#0e0e0e]/50">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 p-4 bg-sunken/50">
         <div>
           <div className="flex items-center gap-2">
             <GitFork className="size-4 text-emerald-400" />
@@ -551,10 +551,10 @@ export function FeishuBindingsManager({
       {/* Split Grid */}
       <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] lg:grid-cols-[320px_1fr] divide-y md:divide-y-0 md:divide-x divide-border/60 min-h-[460px]">
         {/* Left Column: Bindings List */}
-        <div className="flex flex-col bg-[#0e0e0e]/40 overflow-hidden">
+        <div className="flex flex-col bg-sunken/40 overflow-hidden">
           <div className="flex items-center justify-between border-b border-border/60 px-3.5 py-2.5">
             <span className="text-xs font-medium text-muted">绑定规则列表</span>
-            <span className="text-[11px] text-muted/60 font-mono">#{bindings.length}</span>
+            <span className="text-2xs text-muted/60 font-mono">#{bindings.length}</span>
           </div>
 
           <div className="flex-1 overflow-y-auto max-h-[500px] p-2 space-y-1">
@@ -587,7 +587,7 @@ export function FeishuBindingsManager({
                         {b.name || appInfo?.name || b.app}
                       </span>
                       {b.id ? (
-                        <span className="text-[9px] text-muted/40 font-mono shrink-0" title={`规则 ID: ${b.id}`}>
+                        <span className="text-3xs text-muted/40 font-mono shrink-0" title={`规则 ID: ${b.id}`}>
                           #{b.id.slice(-4)}
                         </span>
                       ) : null}
@@ -599,14 +599,14 @@ export function FeishuBindingsManager({
                         e.stopPropagation();
                         handleRemove(i);
                       }}
-                      className="opacity-0 group-hover:opacity-100 p-0.5 text-muted hover:text-rose-400 rounded transition shrink-0"
+                      className="opacity-0 group-hover:opacity-100 p-0.5 text-muted hover:text-destructive rounded transition shrink-0"
                       title="删除该规则"
                     >
                       <Trash2 className="size-3" />
                     </button>
                   </div>
 
-                  <div className="flex items-center justify-between gap-1 text-[11px] text-muted/70">
+                  <div className="flex items-center justify-between gap-1 text-2xs text-muted/70">
                     <span
                       className="font-mono truncate max-w-[150px]"
                       title={chatIds.length > 0 ? chatTitle : "默认绑定"}
@@ -617,7 +617,7 @@ export function FeishuBindingsManager({
                           ? (chatNameMap[chatIds[0]] ? chatNameMap[chatIds[0]] : shortOriginId(chatIds[0]))
                           : `${chatNameMap[chatIds[0]] || shortOriginId(chatIds[0])} +${chatIds.length - 1}`}
                     </span>
-                    <span className="truncate max-w-[100px] text-muted/50 text-[10px]">
+                    <span className="truncate max-w-[100px] text-muted/50 text-3xs">
                       {wsInfo?.name || b.workspaceId}
                     </span>
                   </div>
@@ -664,7 +664,7 @@ export function FeishuBindingsManager({
 
         {/* Right Column: Detailed Configuration */}
         {currentBinding ? (
-          <div className="flex flex-col bg-[#0e0e0e]/20 p-5 overflow-y-auto space-y-6">
+          <div className="flex flex-col bg-sunken/20 p-5 overflow-y-auto space-y-6">
             {/* Top Identity Title */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/60 pb-3.5">
               <div className="flex flex-col gap-1.5 min-w-0 flex-1">
@@ -677,7 +677,7 @@ export function FeishuBindingsManager({
                     className="h-7 text-xs font-semibold max-w-xs bg-black/40 border-border/60 focus:border-emerald-500/50"
                   />
                   {currentBinding.id ? (
-                    <span className="text-[10px] text-muted/60 font-mono px-2 py-0.5 rounded bg-black/40 border border-border/50 shrink-0 select-all" title="规则唯一 ID">
+                    <span className="text-3xs text-muted/60 font-mono px-2 py-0.5 rounded bg-black/40 border border-border/50 shrink-0 select-all" title="规则唯一 ID">
                       ID: {currentBinding.id}
                     </span>
                   ) : null}
@@ -696,7 +696,7 @@ export function FeishuBindingsManager({
                           .join("、")}
                   </span>
                   {currentChatIds.length > 1 ? (
-                    <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[9px] font-mono text-emerald-300 border border-emerald-500/20 shrink-0">
+                    <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-3xs font-mono text-emerald-300 border border-emerald-500/20 shrink-0">
                       {currentChatIds.length} 个群
                     </span>
                   ) : null}
@@ -730,7 +730,7 @@ export function FeishuBindingsManager({
 
             <div className="space-y-5">
               {/* Card 1: Routing & CWD Workspace */}
-              <div className="rounded-lg border border-border/70 bg-[#121212] p-4 space-y-4">
+              <div className="rounded-lg border border-border/70 bg-sunken p-4 space-y-4">
                 <div className="flex items-center justify-between border-b border-border/50 pb-2">
                   <div className="flex items-center gap-1.5">
                     <FolderGit2 className="size-3.5 text-emerald-400" />
@@ -738,7 +738,7 @@ export function FeishuBindingsManager({
                       目标执行工作区 (Execution CWD)
                     </span>
                   </div>
-                  <span className="text-[11px] text-muted/60">代码仓库目录</span>
+                  <span className="text-2xs text-muted/60">代码仓库目录</span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -801,7 +801,7 @@ export function FeishuBindingsManager({
                     <div className="flex items-center justify-between mb-1.5">
                       <Label className="text-xs text-muted">绑定代码工作区</Label>
                       {currentBinding.workspaceMissing ? (
-                        <span className="flex items-center gap-1 text-[10px] text-rose-400 font-medium">
+                        <span className="flex items-center gap-1 text-3xs text-destructive font-medium">
                           <AlertTriangle className="size-3" />
                           原目录已删除
                         </span>
@@ -828,7 +828,7 @@ export function FeishuBindingsManager({
                 {currentWs ? (
                   <div className="flex items-center justify-between gap-2 rounded-lg bg-black/40 px-3 py-2 text-xs font-mono text-muted/90 border border-border/40">
                     <div className="flex items-center gap-2 min-w-0 flex-1">
-                      <span className="text-muted/50 font-sans text-[11px] shrink-0">执行 CWD 路径:</span>
+                      <span className="text-muted/50 font-sans text-2xs shrink-0">执行 CWD 路径:</span>
                       <span className="truncate select-all text-foreground/90">{currentWs.path}</span>
                     </div>
                     <button
@@ -848,7 +848,7 @@ export function FeishuBindingsManager({
                 <div className="flex items-center justify-between border-t border-border/50 pt-3">
                   <div>
                     <div className="text-xs font-semibold text-foreground/90">开启排查结论/报告下载 (Markdown)</div>
-                    <p className="mt-0.5 text-[11px] text-muted leading-relaxed">
+                    <p className="mt-0.5 text-2xs text-muted leading-relaxed">
                       在排查完成卡片底部附加 Markdown 下载直链。文件通过自建公网/私网直连下载，不在飞书服务器留痕。默认为关闭。
                     </p>
                   </div>
@@ -860,7 +860,7 @@ export function FeishuBindingsManager({
               </div>
 
               {/* Card 2-4: Persona / Model / Capabilities as page tabs */}
-              <div className="rounded-lg border border-border/70 bg-[#121212] overflow-hidden">
+              <div className="rounded-lg border border-border/70 bg-sunken overflow-hidden">
                 <div className="flex flex-wrap items-center gap-1.5 border-b border-border/50 bg-black/30 p-2">
                   <button
                     type="button"
@@ -874,7 +874,7 @@ export function FeishuBindingsManager({
                     <Sparkles className="size-3.5" />
                     <span>人设</span>
                     {currentBinding.systemPrompt?.trim() ? (
-                      <span className="rounded px-1.5 py-0.5 text-[9px] font-mono bg-purple-500/20 text-purple-200">已配置</span>
+                      <span className="rounded px-1.5 py-0.5 text-3xs font-mono bg-purple-500/20 text-purple-200">已配置</span>
                     ) : null}
                   </button>
                   <button
@@ -889,7 +889,7 @@ export function FeishuBindingsManager({
                     <Cpu className="size-3.5" />
                     <span>模型</span>
                     {currentBinding.model?.trim() ? (
-                      <span className="rounded px-1.5 py-0.5 text-[9px] font-mono bg-cyan-500/20 text-cyan-200 max-w-[90px] truncate" title={currentBinding.model}>
+                      <span className="rounded px-1.5 py-0.5 text-3xs font-mono bg-cyan-500/20 text-cyan-200 max-w-[90px] truncate" title={currentBinding.model}>
                         {currentBinding.model}
                       </span>
                     ) : null}
@@ -905,7 +905,7 @@ export function FeishuBindingsManager({
                   >
                     <Layers className="size-3.5" />
                     <span>能力</span>
-                    <span className="rounded px-1.5 py-0.5 text-[9px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">
+                    <span className="rounded px-1.5 py-0.5 text-3xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/20">
                       {(profileDetail?.skills.length ?? currentBinding.skillsCount ?? 0) + (profileDetail?.mcp.servers.length ?? currentBinding.mcpCount ?? 0)}
                     </span>
                   </button>
@@ -916,16 +916,16 @@ export function FeishuBindingsManager({
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-xs font-semibold text-foreground/90">独立 System Prompt (群专属人设)</div>
-                        <p className="mt-1 text-[11px] text-muted leading-relaxed">
+                        <p className="mt-1 text-2xs text-muted leading-relaxed">
                           为当前绑定单独配置人设定位与基础指令。会话启动与每一轮推理时完整注入，独立生效，不与其他规则继承或混淆。
                         </p>
                       </div>
                       {currentBinding.systemPrompt?.trim() ? (
-                        <span className="text-[10px] font-mono text-purple-300 bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20 shrink-0">
+                        <span className="text-3xs font-mono text-purple-300 bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20 shrink-0">
                           专属人设生效中
                         </span>
                       ) : (
-                        <span className="text-[10px] text-muted/60 shrink-0">未设置</span>
+                        <span className="text-3xs text-muted/60 shrink-0">未设置</span>
                       )}
                     </div>
 
@@ -934,7 +934,7 @@ export function FeishuBindingsManager({
                       rows={8}
                       placeholder={`例如：\n你是当前技术群的前端架构与代码评审顾问。\n\n【行为准则】\n1. 回答严谨精简，优先指出代码中的性能瓶颈与类型缺陷。\n2. 排查问题请优先建议使用内置诊断工具。`}
                       aria-label="绑定群专属系统提示词"
-                      className="min-h-40 text-xs font-mono rounded-lg border border-border/70 bg-black/40 p-3 leading-relaxed transition focus:border-purple-500/50"
+                      className="min-h-40 text-xs font-mono rounded-lg border border-border/70 bg-black/40 p-3 leading-relaxed transition focus:border-accent/50"
                       onChange={(e) => onUpdateBinding(activeIndex, { systemPrompt: e.target.value })}
                     />
                   </div>
@@ -945,16 +945,16 @@ export function FeishuBindingsManager({
                     <div className="flex items-center justify-between">
                       <div>
                         <div className="text-xs font-semibold text-foreground/90">专属模型配置 (Model & Fallback)</div>
-                        <p className="mt-1 text-[11px] text-muted leading-relaxed">
+                        <p className="mt-1 text-2xs text-muted leading-relaxed">
                           为当前绑定单独指定推理执行模型。配置后，该群聊会话将优先使用此专属模型执行；留空则继续继承全局的模型调度与熔断回落策略。
                         </p>
                       </div>
                       {currentBinding.model?.trim() ? (
-                        <span className="text-[10px] font-mono text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20 shrink-0">
+                        <span className="text-3xs font-mono text-cyan-300 bg-cyan-500/10 px-2 py-0.5 rounded border border-cyan-500/20 shrink-0">
                           专属模型生效中
                         </span>
                       ) : (
-                        <span className="text-[10px] text-muted/60 shrink-0">继承全局调度与回落</span>
+                        <span className="text-3xs text-muted/60 shrink-0">继承全局调度与回落</span>
                       )}
                     </div>
 
@@ -985,7 +985,7 @@ export function FeishuBindingsManager({
                         <span className="text-xs font-semibold text-foreground/90">
                           绑定专属私有能力包 (Skills & MCP)
                         </span>
-                        <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                        <span className="text-3xs font-mono text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                           解耦模型生效中
                         </span>
                       </div>
@@ -1031,7 +1031,7 @@ export function FeishuBindingsManager({
                 <div className="rounded-lg bg-black/40 p-3 border border-border/40 space-y-2">
                   <div className="flex items-center justify-between gap-2 text-xs font-mono text-muted/90">
                     <div className="flex items-center gap-2 min-w-0 flex-1">
-                      <span className="text-muted/50 font-sans text-[11px] shrink-0">能力存储目录:</span>
+                      <span className="text-muted/50 font-sans text-2xs shrink-0">能力存储目录:</span>
                       <span className="truncate select-all text-foreground/90">
                         {effectiveProfilePath || "加载中..."}
                       </span>
@@ -1051,7 +1051,7 @@ export function FeishuBindingsManager({
                     ) : null}
                   </div>
 
-                  <p className="text-[11px] text-muted/70 leading-relaxed font-sans">
+                  <p className="text-2xs text-muted/70 leading-relaxed font-sans">
                     💡 <strong>解耦模型运作机制</strong>：Agent 运行于指定的目标工作区中，本目录存放该绑定独享的私有技能（<code>skills/</code>）与私有服务（<code>mcp.json</code>）。每次会话开始时动态注入，仅对该群有效，绝不污染全局或其他群。你可以直接在下方管理，也可以直接将外部 Skill 文件夹拷入此目录。
                   </p>
                 </div>
@@ -1185,13 +1185,13 @@ export function FeishuBindingsManager({
                                       onCheckedChange={(checked) => handleToggleSkill(skill.name, !checked)}
                                       title="切换模型自主调用"
                                     />
-                                    <span className="text-[10px] font-mono text-muted/80">
+                                    <span className="text-3xs font-mono text-muted/80">
                                       {!skill.disableModelInvocation ? "可自主调用" : "仅手动指令"}
                                     </span>
                                   </div>
                                 </div>
                                 {skill.description ? (
-                                  <p className="text-[11px] text-muted truncate mt-0.5">
+                                  <p className="text-2xs text-muted truncate mt-0.5">
                                     {skill.description}
                                   </p>
                                 ) : null}
@@ -1217,7 +1217,7 @@ export function FeishuBindingsManager({
                               <button
                                 type="button"
                                 onClick={() => handleRemoveSkill(skill.name)}
-                                className="p-1 text-muted hover:text-rose-400 rounded hover:bg-card transition"
+                                className="p-1 text-muted hover:text-destructive rounded hover:bg-card transition"
                                 title="删除技能"
                               >
                                 <Trash2 className="size-3.5" />
@@ -1241,7 +1241,7 @@ export function FeishuBindingsManager({
                     <ToolPolicyForm policy={toolsPolicyForm} onChange={setToolsPolicyForm} />
                     {/* Action Bar */}
                     <div className="flex items-center justify-between pt-2 border-t border-border/40">
-                      <span className="text-[11px] text-muted/70">
+                      <span className="text-2xs text-muted/70">
                         保存后写入该绑定的 <code>tools.json</code>，只覆盖这个群或私聊。未保存时继承「Pi 运行时 → 工具与权限」的全局默认。
                       </span>
 
@@ -1394,11 +1394,11 @@ export function FeishuBindingsManager({
                                   <span className="text-xs font-semibold text-foreground truncate">
                                     {srv.name}
                                   </span>
-                                  <Badge className="text-[10px] uppercase font-mono px-1.5 py-0">
+                                  <Badge className="text-3xs uppercase font-mono px-1.5 py-0">
                                     {srv.type || "stdio"}
                                   </Badge>
                                 </div>
-                                <p className="text-[11px] text-muted font-mono truncate mt-0.5">
+                                <p className="text-2xs text-muted font-mono truncate mt-0.5">
                                   {srv.type === "http"
                                     ? srv.url
                                     : `${srv.command ?? ""} ${(srv.args ?? []).join(" ")}`.trim()}
@@ -1414,7 +1414,7 @@ export function FeishuBindingsManager({
                               <button
                                 type="button"
                                 onClick={() => handleRemoveMcp(srv.name)}
-                                className="p-1 text-muted hover:text-rose-400 rounded hover:bg-card transition"
+                                className="p-1 text-muted hover:text-destructive rounded hover:bg-card transition"
                                 title="删除 MCP 服务"
                               >
                                 <Trash2 className="size-3.5" />

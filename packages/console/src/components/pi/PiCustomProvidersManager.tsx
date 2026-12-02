@@ -453,11 +453,11 @@ export function PiCustomProvidersManager({ snap, onRefresh }: PiCustomProvidersM
                   <span className="text-xs font-semibold text-foreground block">
                     包含的模型列表 (Models Catalog)
                   </span>
-                  <span className="text-[10px] text-muted">
+                  <span className="text-3xs text-muted">
                     定义该 Provider 下可用的具体模型与参数
                   </span>
                 </div>
-                <Button size="sm" variant="secondary" onClick={handleAddModelRow} className="h-6 text-[10px] gap-1">
+                <Button size="sm" variant="secondary" onClick={handleAddModelRow} className="h-6 text-3xs gap-1">
                   <Plus className="size-3" />
                   添加模型
                 </Button>
@@ -515,7 +515,7 @@ export function PiCustomProvidersManager({ snap, onRefresh }: PiCustomProvidersM
                         onCheckedChange={(v) => handleUpdateModelRow(idx, { reasoning: v })}
                         title="是否思考模型 (Reasoning)"
                       />
-                      <span className="text-[10px] text-muted">思考</span>
+                      <span className="text-3xs text-muted">思考</span>
                     </div>
                     {modelsList.length > 1 ? (
                       <Button
@@ -575,14 +575,14 @@ export function PiCustomProvidersManager({ snap, onRefresh }: PiCustomProvidersM
                         <span className="font-mono text-xs font-bold text-foreground">
                           {cp.name || cp.id}
                         </span>
-                        <code className="text-[10px] text-emerald-400 font-mono bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
+                        <code className="text-3xs text-emerald-400 font-mono bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
                           {cp.id}
                         </code>
-                        <Badge className="bg-black/50 text-muted border-border text-[9px] py-0 px-1.5">
+                        <Badge className="bg-black/50 text-muted border-border text-3xs py-0 px-1.5">
                           {cp.api || "openai"}
                         </Badge>
                       </div>
-                      <div className="text-[11px] text-muted truncate mt-1 font-mono">
+                      <div className="text-2xs text-muted truncate mt-1 font-mono">
                         {cp.baseUrl}
                       </div>
                     </div>
@@ -600,7 +600,7 @@ export function PiCustomProvidersManager({ snap, onRefresh }: PiCustomProvidersM
 
                   {/* Registered Models in this Provider */}
                   <div className="space-y-1.5 pt-1 border-t border-border/40">
-                    <div className="text-[10px] text-muted flex items-center justify-between">
+                    <div className="text-3xs text-muted flex items-center justify-between">
                       <span>已注册模型 ({cp.models?.length ?? 0}):</span>
                     </div>
                     <div className="flex flex-wrap gap-1.5">
@@ -621,14 +621,14 @@ export function PiCustomProvidersManager({ snap, onRefresh }: PiCustomProvidersM
                               <span title="思考模型"><Brain className="size-3 text-amber-400" /></span>
                             ) : null}
                             {isCurrentDefault ? (
-                              <span className="text-[9px] text-emerald-400 font-bold ml-1">
+                              <span className="text-3xs text-emerald-400 font-bold ml-1">
                                 [默认]
                               </span>
                             ) : (
                               <button
                                 type="button"
                                 onClick={() => void handleQuickSetDefaultModel(cp.id, m.id)}
-                                className="text-[9px] text-emerald-400/80 hover:text-emerald-400 hover:underline ml-1"
+                                className="text-3xs text-emerald-400/80 hover:text-emerald-400 hover:underline ml-1"
                               >
                                 设为默认
                               </button>
@@ -664,10 +664,10 @@ export function PiCustomProvidersManager({ snap, onRefresh }: PiCustomProvidersM
             <AlertTriangle className="size-4" />
             <span>models.json 解析异常 (文件语法错误或不符合标准规范)</span>
           </div>
-          <p className="text-muted text-[11px]">
+          <p className="text-muted text-2xs">
             检测到当前配置文件存在语法问题，已切换至容错模式。您可以在下方原生代码编辑器中修正后重新保存。
           </p>
-          <pre className="font-mono text-[11px] bg-black/40 p-2 rounded border border-amber-500/20 text-amber-300 whitespace-pre-wrap">
+          <pre className="font-mono text-2xs bg-black/40 p-2 rounded border border-amber-500/20 text-amber-300 whitespace-pre-wrap">
             {snap.modelsError}
           </pre>
         </div>

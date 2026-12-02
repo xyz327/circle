@@ -152,13 +152,13 @@ export function PiRuntimeManager({ snap, onRefresh }: PiRuntimeManagerProps) {
               </span>
               <Switch checked={compactionEnabled} onCheckedChange={setCompactionEnabled} />
             </div>
-            <p className="text-[11px] text-muted">
+            <p className="text-2xs text-muted">
               当单轮对话历史接近模型上下文极限时自动总结历史并截断旧轮次，保障对话不中断。
             </p>
 
             <div className="grid grid-cols-2 gap-3 pt-1">
               <div className="space-y-1">
-                <Label className="text-[11px]">保留缓冲 (reserveTokens)</Label>
+                <Label className="text-2xs">保留缓冲 (reserveTokens)</Label>
                 <Input
                   type="number"
                   value={reserveTokens}
@@ -167,7 +167,7 @@ export function PiRuntimeManager({ snap, onRefresh }: PiRuntimeManagerProps) {
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-[11px]">保留最近轮次 (keepRecentTokens)</Label>
+                <Label className="text-2xs">保留最近轮次 (keepRecentTokens)</Label>
                 <Input
                   type="number"
                   value={keepRecentTokens}
@@ -186,7 +186,7 @@ export function PiRuntimeManager({ snap, onRefresh }: PiRuntimeManagerProps) {
                 Prompt 缓存预热 (Cache Warming)
               </span>
             </div>
-            <p className="text-[11px] text-muted">
+            <p className="text-2xs text-muted">
               利用模型提供商的 Prompt Caching 降低后续调用的首字延迟与 Token 成本。
             </p>
 
@@ -203,7 +203,7 @@ export function PiRuntimeManager({ snap, onRefresh }: PiRuntimeManagerProps) {
             </div>
 
             <div className="space-y-1 pt-1">
-              <Label className="text-[11px]">自定义 Shell 路径 (可选)</Label>
+              <Label className="text-2xs">自定义 Shell 路径 (可选)</Label>
               <Input
                 value={shellPath}
                 onChange={(e) => setShellPath(e.target.value)}
@@ -222,13 +222,13 @@ export function PiRuntimeManager({ snap, onRefresh }: PiRuntimeManagerProps) {
               </span>
               <Switch checked={retryEnabled} onCheckedChange={setRetryEnabled} />
             </div>
-            <p className="text-[11px] text-muted">
+            <p className="text-2xs text-muted">
               当遇到供应商网络抖动、Rate Limit (429) 或临时服务不可用 (503) 时自动实施指数退避重试。
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
               <div className="space-y-1">
-                <Label className="text-[11px]">最大重试次数 (maxRetries)</Label>
+                <Label className="text-2xs">最大重试次数 (maxRetries)</Label>
                 <Input
                   type="number"
                   value={maxRetries}
@@ -237,7 +237,7 @@ export function PiRuntimeManager({ snap, onRefresh }: PiRuntimeManagerProps) {
                 />
               </div>
               <div className="space-y-1">
-                <Label className="text-[11px]">基础重试延迟毫秒 (baseDelayMs)</Label>
+                <Label className="text-2xs">基础重试延迟毫秒 (baseDelayMs)</Label>
                 <Input
                   type="number"
                   value={baseDelayMs}

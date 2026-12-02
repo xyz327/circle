@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { Page, PageLede, PageTitle } from "@/components/ui/page";
+import { Segmented } from "@/components/ui/segmented";
 import { Switch } from "@/components/ui/switch";
 import { rpc } from "@/lib/rpc";
 import { sse } from "@/lib/sse";
@@ -50,7 +51,7 @@ const STATUS_LABEL: Record<JobRun["status"], string> = {
 
 const STATUS_CLASS: Record<JobRun["status"], string> = {
   ok: "text-emerald-400",
-  error: "text-red-400",
+  error: "text-destructive",
   timeout: "text-amber-400",
   skipped: "text-muted",
 };
@@ -154,37 +155,26 @@ function RunList({
             </option>
           ))}
         </NativeSelect>
-        <div className="flex rounded-md border border-border/80 bg-card p-0.5 text-[11px]">
-          {(["all", "ok", "error", "timeout", "skipped"] as const).map((id) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => setStatus(id)}
-              className={`rounded px-2 py-1 ${status === id ? "bg-white/10 font-medium text-foreground" : "text-muted hover:text-foreground"}`}
-            >
-              {id === "all" ? "全部" : STATUS_LABEL[id]}
-            </button>
-          ))}
-        </div>
-        <div className="flex rounded-md border border-border/80 bg-card p-0.5 text-[11px]">
-          {RANGES.map((range) => (
-            <button
-              key={range}
-              type="button"
-              onClick={() => setDays(range)}
-              className={`rounded px-2 py-1 ${days === range ? "bg-white/10 font-medium text-foreground" : "text-muted hover:text-foreground"}`}
-            >
-              {range}天
-            </button>
-          ))}
-        </div>
+        <Segmented
+          value={status}
+          onChange={setStatus}
+          options={(["all", "ok", "error", "timeout", "skipped"] as const).map((id) => ({
+            value: id,
+            label: id === "all" ? "全部" : STATUS_LABEL[id],
+          }))}
+        />
+        <Segmented
+          value={days}
+          onChange={setDays}
+          options={RANGES.map((range) => ({ value: range, label: `${range}天` }))}
+        />
         <span className="text-xs text-muted">
           {runs === null ? "读取中…" : `${visible.length} 条`}
           {runs && runs.length >= RUN_LIMIT ? `，只显示最近 ${RUN_LIMIT} 条` : ""}
         </span>
       </div>
 
-      {error ? <p className="mt-4 text-sm text-red-400">{error}</p> : null}
+      {error ? <p className="mt-4 text-sm text-destructive">{error}</p> : null}
       {runs !== null && visible.length === 0 ? (
         <p className="px-1 py-8 text-sm text-muted">{runs.length === 0 ? "这个范围内没有执行记录。" : "没有符合筛选的记录。"}</p>
       ) : null}
@@ -192,7 +182,7 @@ function RunList({
       <div className="mt-4 flex flex-col gap-4">
         {[...groups.entries()].map(([day, list]) => (
           <section key={day}>
-            <h2 className="mb-1.5 text-[11px] font-medium text-muted">{day}</h2>
+            <h2 className="mb-1.5 text-2xs font-medium text-muted">{day}</h2>
             <ul className="flex flex-col gap-1.5">
               {list.map(({ run, key }) => {
                 const job = jobs.find((item) => item.id === run.jobId);
@@ -220,12 +210,12 @@ function RunList({
                       <span className="text-muted">{formatDuration(run.durationMs)}</span>
                     </button>
                     {open && run.output ? (
-                      <pre className="max-h-64 overflow-auto border-t border-border bg-sidebar p-3 font-mono text-[11px] text-muted">
+                      <pre className="max-h-64 overflow-auto border-t border-border bg-sidebar p-3 font-mono text-2xs text-muted">
                         {run.output}
                       </pre>
                     ) : null}
                     {open && !run.output ? (
-                      <p className="border-t border-border px-3 py-2 text-[11px] text-muted">这次执行没有输出。</p>
+                      <p className="border-t border-border px-3 py-2 text-2xs text-muted">这次执行没有输出。</p>
                     ) : null}
                   </li>
                 );
@@ -383,23 +373,15 @@ export function JobsView() {
       </PageLede>
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-      <div className="flex w-fit rounded-md border border-border/80 bg-card p-0.5 text-sm">
-        {(
-          [
-            ["jobs", "任务"],
-            ["runs", "执行历史"],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setTab(id)}
-            className={`rounded px-3 py-1 ${tab === id ? "bg-white/10 font-medium text-foreground" : "text-muted hover:text-foreground"}`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <Segmented
+        size="md"
+        value={tab}
+        onChange={setTab}
+        options={[
+          { value: "jobs", label: "任务" },
+          { value: "runs", label: "执行历史" },
+        ]}
+      />
       {tab === "jobs" ? (
         <Button onClick={openAdd}>
           <Plus className="size-4" /> 添加任务

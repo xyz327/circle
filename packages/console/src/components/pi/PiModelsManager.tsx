@@ -222,7 +222,7 @@ export function PiModelsManager({ snap, onRefresh }: PiModelsManagerProps) {
                       const match = models.find((m) => m.provider === p);
                       if (match) setModel(match.id);
                     }}
-                    className={`rounded px-1.5 py-0.5 text-[10px] font-mono transition border ${
+                    className={`rounded px-1.5 py-0.5 text-3xs font-mono transition border ${
                       provider === p
                         ? "bg-emerald-500/20 text-emerald-400 border-emerald-500/40"
                         : "bg-black/30 text-muted hover:text-foreground border-border/50"
@@ -249,7 +249,7 @@ export function PiModelsManager({ snap, onRefresh }: PiModelsManagerProps) {
                 className="h-9 font-mono text-xs"
               />
               {modelsForSelectedProvider.length > 0 ? (
-                <div className="text-[10px] text-muted truncate">
+                <div className="text-3xs text-muted truncate">
                   候选模型 ({modelsForSelectedProvider.length} 个):{" "}
                   {modelsForSelectedProvider.slice(0, 4).map((m) => (
                     <button
@@ -283,7 +283,7 @@ export function PiModelsManager({ snap, onRefresh }: PiModelsManagerProps) {
               <option value="medium">Medium (标准平衡思考 - 推荐)</option>
               <option value="high">High (深度长思考)</option>
             </NativeSelect>
-            <span className="text-[10px] text-muted block">
+            <span className="text-3xs text-muted block">
               针对支持 Reasoning 的模型控制 Thinking 思考链长度
             </span>
           </div>
@@ -325,11 +325,11 @@ export function PiModelsManager({ snap, onRefresh }: PiModelsManagerProps) {
                         <span className="font-mono text-xs font-semibold text-foreground truncate">
                           {c.providerId}
                         </span>
-                        <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[9px] py-0 px-1.5">
+                        <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-3xs py-0 px-1.5">
                           {c.type}
                         </Badge>
                       </div>
-                      <span className="text-[10px] text-muted flex items-center gap-1 font-mono">
+                      <span className="text-3xs text-muted flex items-center gap-1 font-mono">
                         <Check className="size-3 text-emerald-400" />
                         已配置有效 Key
                       </span>
@@ -375,7 +375,7 @@ export function PiModelsManager({ snap, onRefresh }: PiModelsManagerProps) {
                     key={p}
                     type="button"
                     onClick={() => setAuthProvider(p)}
-                    className="rounded bg-card/60 px-1.5 py-0.5 text-[10px] font-mono text-muted hover:text-foreground border border-border/40"
+                    className="rounded bg-card/60 px-1.5 py-0.5 text-3xs font-mono text-muted hover:text-foreground border border-border/40"
                   >
                     {p}
                   </button>
@@ -502,7 +502,7 @@ export function PiModelsManager({ snap, onRefresh }: PiModelsManagerProps) {
                   >
                     <div className="min-w-0 flex-1 pr-2">
                       <div className="flex items-center gap-1.5 truncate">
-                        <span className="text-[10px] text-muted font-mono">{m.provider}/</span>
+                        <span className="text-3xs text-muted font-mono">{m.provider}/</span>
                         <span className="text-xs font-mono font-semibold text-foreground truncate">
                           {m.id}
                         </span>
@@ -513,14 +513,14 @@ export function PiModelsManager({ snap, onRefresh }: PiModelsManagerProps) {
                         ) : null}
                       </div>
                       {m.contextWindow ? (
-                        <div className="text-[10px] text-muted font-mono mt-0.5">
+                        <div className="text-3xs text-muted font-mono mt-0.5">
                           上下文: {Math.round(m.contextWindow / 1024)}k tokens
                         </div>
                       ) : null}
                     </div>
 
                     {isCurrentDefault ? (
-                      <span className="rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-1.5 py-0.5 text-[9px] font-semibold shrink-0">
+                      <span className="rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 px-1.5 py-0.5 text-3xs font-semibold shrink-0">
                         当前默认
                       </span>
                     ) : (
@@ -528,7 +528,7 @@ export function PiModelsManager({ snap, onRefresh }: PiModelsManagerProps) {
                         size="sm"
                         variant="secondary"
                         onClick={() => void handleQuickSetDefaultModel(m)}
-                        className="h-6 text-[10px] px-2 shrink-0"
+                        className="h-6 text-3xs px-2 shrink-0"
                       >
                         设为默认
                       </Button>

@@ -402,7 +402,7 @@ export function PiMcpManager({ snap, onRefresh }: PiMcpManagerProps) {
                 <span className="text-xs font-semibold text-foreground block">
                   启用此 MCP 服务
                 </span>
-                <span className="text-[10px] text-muted">
+                <span className="text-3xs text-muted">
                   控制 Pi 启动会话时是否尝试连接此服务并注册工具
                 </span>
               </div>
@@ -469,7 +469,7 @@ export function PiMcpManager({ snap, onRefresh }: PiMcpManagerProps) {
                         <span className="font-mono text-xs font-bold text-foreground">
                           {s.name}
                         </span>
-                        <Badge className="bg-black/50 text-muted border-border text-[9px] py-0 px-1.5">
+                        <Badge className="bg-black/50 text-muted border-border text-3xs py-0 px-1.5">
                           {s.type === "http" || s.type === "sse" ? (
                             <Globe className="size-2.5 mr-0.5 inline text-sky-400" />
                           ) : (
@@ -477,15 +477,15 @@ export function PiMcpManager({ snap, onRefresh }: PiMcpManagerProps) {
                           )}
                           {s.type}
                         </Badge>
-                        <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-[9px] py-0 px-1.5">
+                        <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 text-3xs py-0 px-1.5">
                           {s.exposure}
                         </Badge>
                         {s.enabled ? (
-                          <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30 text-[9px] py-0 px-1.5">
+                          <Badge className="bg-emerald-500/20 text-emerald-400 border-emerald-500/30 text-3xs py-0 px-1.5">
                             已启用
                           </Badge>
                         ) : (
-                          <Badge className="bg-zinc-500/20 text-zinc-400 border-zinc-500/30 text-[9px] py-0 px-1.5">
+                          <Badge className="bg-zinc-500/20 text-zinc-400 border-zinc-500/30 text-3xs py-0 px-1.5">
                             已停用
                           </Badge>
                         )}
@@ -509,7 +509,7 @@ export function PiMcpManager({ snap, onRefresh }: PiMcpManagerProps) {
                   </div>
 
                   {/* Command or URL block */}
-                  <div className="rounded bg-black/40 p-2 font-mono text-[11px] text-foreground/90 overflow-x-auto truncate">
+                  <div className="rounded bg-black/40 p-2 font-mono text-2xs text-foreground/90 overflow-x-auto truncate">
                     {s.type === "http" || s.type === "sse" ? (
                       <div>
                         <span className="text-muted/60">url: </span>
@@ -527,7 +527,7 @@ export function PiMcpManager({ snap, onRefresh }: PiMcpManagerProps) {
                   {/* Actions */}
                   <div className="flex items-center justify-between pt-1 border-t border-border/40">
                     <div className="flex items-center gap-1.5">
-                      <span className="text-[11px] text-muted">服务状态:</span>
+                      <span className="text-2xs text-muted">服务状态:</span>
                       <Switch
                         checked={s.enabled}
                         onCheckedChange={() => void handleToggle(s.name, s.enabled)}

@@ -207,7 +207,7 @@ export function PiSkillsManager({ snap, onRefresh }: PiSkillsManagerProps) {
                 size="sm"
                 variant="secondary"
                 onClick={() => setNewContent(TEMPLATE_EXAMPLE)}
-                className="h-6 text-[10px]"
+                className="h-6 text-3xs"
               >
                 载入规范模板
               </Button>
@@ -246,7 +246,7 @@ export function PiSkillsManager({ snap, onRefresh }: PiSkillsManagerProps) {
                 <span className="text-xs font-semibold text-foreground block">
                   允许模型自主识别并调用 (Auto-Invocation)
                 </span>
-                <span className="text-[10px] text-muted">
+                <span className="text-3xs text-muted">
                   开启后模型会根据用户意图自动加载此技能；关闭后仅能通过 /skill 显式执行
                 </span>
               </div>
@@ -358,7 +358,7 @@ export function PiSkillsManager({ snap, onRefresh }: PiSkillsManagerProps) {
                             {s.name}
                           </span>
                           <Badge
-                            className={`text-[9px] py-0 px-1.5 ${
+                            className={`text-3xs py-0 px-1.5 ${
                               s.source === "global"
                                 ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
                                 : "bg-card text-muted border-border"
@@ -367,11 +367,11 @@ export function PiSkillsManager({ snap, onRefresh }: PiSkillsManagerProps) {
                             {s.source === "global" ? "全局技能" : s.source === "package" ? "插件内置" : "项目技能"}
                           </Badge>
                           {s.disableModelInvocation ? (
-                            <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/30 text-[9px] py-0 px-1.5">
+                            <Badge className="bg-amber-500/10 text-amber-400 border-amber-500/30 text-3xs py-0 px-1.5">
                               仅手动触发
                             </Badge>
                           ) : (
-                            <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-[9px] py-0 px-1.5">
+                            <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-3xs py-0 px-1.5">
                               模型自主调用
                             </Badge>
                           )}
@@ -396,14 +396,14 @@ export function PiSkillsManager({ snap, onRefresh }: PiSkillsManagerProps) {
                     </div>
 
                     {/* Path */}
-                    <code className="text-[10px] text-muted truncate block font-mono bg-black/30 p-1.5 rounded">
+                    <code className="text-3xs text-muted truncate block font-mono bg-black/30 p-1.5 rounded">
                       {s.filePath}
                     </code>
 
                     {/* Footer Actions */}
                     <div className="flex items-center justify-between pt-1 border-t border-border/40">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[11px] text-muted">自主调用:</span>
+                        <span className="text-2xs text-muted">自主调用:</span>
                         <Switch
                           checked={!s.disableModelInvocation}
                           onCheckedChange={() => void handleToggleSkill(s.name, s.disableModelInvocation)}
@@ -439,11 +439,11 @@ export function PiSkillsManager({ snap, onRefresh }: PiSkillsManagerProps) {
                 <h4 className="text-sm font-semibold text-foreground font-mono">
                   技能详情: {editingSkill.name}
                 </h4>
-                <Badge className="text-[10px] py-0 px-1.5 bg-black/40 text-muted border-border">
+                <Badge className="text-3xs py-0 px-1.5 bg-black/40 text-muted border-border">
                   {editingSkill.source}
                 </Badge>
               </div>
-              <p className="text-[11px] text-muted mt-0.5">{editingSkill.filePath}</p>
+              <p className="text-2xs text-muted mt-0.5">{editingSkill.filePath}</p>
             </div>
             <Button size="sm" variant="ghost" onClick={() => setEditingSkill(null)} className="size-7 p-0">
               <X className="size-4" />
@@ -466,7 +466,7 @@ export function PiSkillsManager({ snap, onRefresh }: PiSkillsManagerProps) {
                 <span className="text-xs font-semibold text-foreground block">
                   允许模型自主识别并调用
                 </span>
-                <span className="text-[10px] text-muted">
+                <span className="text-3xs text-muted">
                   控制该技能是否在推理时注入 System Prompt
                 </span>
               </div>

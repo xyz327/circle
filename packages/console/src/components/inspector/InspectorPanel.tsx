@@ -105,7 +105,7 @@ export function InspectorPanel() {
   };
 
   return (
-    <aside className="flex h-full w-80 shrink-0 flex-col border-l border-border bg-[#101010] text-xs">
+    <aside className="flex h-full w-80 shrink-0 flex-col border-l border-border bg-sunken text-xs">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
         <div className="flex items-center gap-1.5 font-medium text-foreground">
@@ -125,11 +125,11 @@ export function InspectorPanel() {
       {/* Selected Session ID Card (Always visible) */}
       <div className="border-b border-border/80 bg-card/30 p-3 space-y-2">
         <div className="flex items-center justify-between gap-1.5">
-          <span className="text-[11px] font-semibold text-foreground truncate" title={title}>
+          <span className="text-2xs font-semibold text-foreground truncate" title={title}>
             {title}
           </span>
           {session?.from?.channel ? (
-            <span className="shrink-0 rounded bg-black/40 px-1.5 py-0.5 text-[9px] text-muted border border-border/50">
+            <span className="shrink-0 rounded bg-black/40 px-1.5 py-0.5 text-3xs text-muted border border-border/50">
               {originChannelLabel(session.from.channel)} · {originKindLabel(session.from.kind)}
             </span>
           ) : null}
@@ -137,7 +137,7 @@ export function InspectorPanel() {
 
         {/* Primary Session ID block */}
         <div className="rounded-md border border-border/70 bg-black/40 p-2 space-y-1">
-          <div className="flex items-center justify-between text-[10px]">
+          <div className="flex items-center justify-between text-3xs">
             <span className="font-semibold text-emerald-400 flex items-center gap-1">
               <Hash className="size-3" />
               <span>会话 ID (Session ID)</span>
@@ -146,7 +146,7 @@ export function InspectorPanel() {
               <button
                 type="button"
                 onClick={() => void copyText(sessionId, "会话 ID")}
-                className="flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium text-muted hover:bg-card hover:text-foreground border border-transparent hover:border-border/60 transition"
+                className="flex items-center gap-1 rounded px-1.5 py-0.5 text-3xs font-medium text-muted hover:bg-card hover:text-foreground border border-transparent hover:border-border/60 transition"
                 title="复制会话 ID"
               >
                 {copiedId === sessionId ? (
@@ -163,15 +163,15 @@ export function InspectorPanel() {
               </button>
             ) : null}
           </div>
-          <div className="font-mono text-[11px] text-foreground select-all break-all leading-snug">
+          <div className="font-mono text-2xs text-foreground select-all break-all leading-snug">
             {sessionId || (
-              <span className="text-muted/60 italic text-[10px]">尚未生成（首轮交互后创建）</span>
+              <span className="text-muted/60 italic text-3xs">尚未生成（首轮交互后创建）</span>
             )}
           </div>
         </div>
 
         {/* Session Key row */}
-        <div className="flex items-center justify-between gap-1.5 rounded bg-black/20 px-2 py-1 text-[10px]">
+        <div className="flex items-center justify-between gap-1.5 rounded bg-black/20 px-2 py-1 text-3xs">
           <span className="text-muted shrink-0 flex items-center gap-1">
             <Key className="size-2.5 text-muted/70" />
             <span>通道 Key:</span>
@@ -197,7 +197,7 @@ export function InspectorPanel() {
         </div>
 
         {/* Model info row */}
-        <div className="flex items-center justify-between gap-1.5 rounded bg-black/20 px-2 py-1 text-[10px]">
+        <div className="flex items-center justify-between gap-1.5 rounded bg-black/20 px-2 py-1 text-3xs">
           <span className="text-muted shrink-0 flex items-center gap-1">
             <Cpu className="size-2.5 text-muted/70" />
             <span>执行模型:</span>
@@ -209,15 +209,15 @@ export function InspectorPanel() {
             {activeTurnModel ? (
               <span className="text-emerald-400 font-semibold">{activeTurnModel}</span>
             ) : session?.model ? (
-              <span>{session.model} <span className="text-muted/60 text-[9px]">(专属绑定)</span></span>
+              <span>{session.model} <span className="text-muted/60 text-3xs">(专属绑定)</span></span>
             ) : (
-              <span className="text-muted/80">{defaultProvider && defaultModel ? `${defaultProvider}/${defaultModel}` : "auto"} <span className="text-muted/60 text-[9px]">(系统默认)</span></span>
+              <span className="text-muted/80">{defaultProvider && defaultModel ? `${defaultProvider}/${defaultModel}` : "auto"} <span className="text-muted/60 text-3xs">(系统默认)</span></span>
             )}
           </span>
         </div>
 
         {/* Tool execution summary */}
-        <div className="flex items-center justify-between text-[10px] text-muted px-0.5">
+        <div className="flex items-center justify-between text-3xs text-muted px-0.5">
           <span>会话累计工具:</span>
           <span className="font-semibold">
             {sessionTools.length > 0 ? (
@@ -295,7 +295,7 @@ export function InspectorPanel() {
           <div className="space-y-3">
             {/* Scope switcher pills */}
             <div className="flex items-center justify-between pb-1 border-b border-border/40">
-              <div className="flex items-center gap-1 rounded bg-black/40 p-0.5 border border-border/60 text-[10px]">
+              <div className="flex items-center gap-1 rounded bg-black/40 p-0.5 border border-border/60 text-3xs">
                 <button
                   type="button"
                   onClick={() => setScope("session")}
@@ -323,7 +323,7 @@ export function InspectorPanel() {
                 <button
                   type="button"
                   onClick={() => setScope("session")}
-                  className="text-[10px] text-muted hover:text-emerald-400 transition"
+                  className="text-3xs text-muted hover:text-emerald-400 transition"
                   title="切换至全会话累计工具"
                 >
                   查看全部
@@ -342,9 +342,9 @@ export function InspectorPanel() {
                 <div key={tool.id || idx} className="rounded-lg border border-border/60 bg-card/60 p-2.5">
                   <div className="flex items-center justify-between mb-1.5">
                     <span className="font-semibold text-emerald-400">{tool.name}</span>
-                    <span className={`text-[10px] uppercase font-mono px-1 rounded ${
+                    <span className={`text-3xs uppercase font-mono px-1 rounded ${
                       tool.status === "error"
-                        ? "bg-red-500/15 text-red-400 border border-red-500/30"
+                        ? "bg-destructive/15 text-destructive border border-destructive/30"
                         : tool.status === "success"
                           ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
                           : "text-muted/70 bg-black/40"
@@ -353,14 +353,14 @@ export function InspectorPanel() {
                     </span>
                   </div>
                   {tool.args && Object.keys(tool.args).length > 0 ? (
-                    <pre className="max-h-28 overflow-auto rounded bg-black/40 p-1.5 font-mono text-[10px] text-muted whitespace-pre-wrap break-all">
+                    <pre className="max-h-28 overflow-auto rounded bg-black/40 p-1.5 font-mono text-3xs text-muted whitespace-pre-wrap break-all">
                       {JSON.stringify(tool.args, null, 2)}
                     </pre>
                   ) : null}
                   {tool.result !== undefined ? (
                     <div className="mt-2">
-                      <div className="text-[10px] text-muted mb-0.5">返回结果:</div>
-                      <pre className="max-h-36 overflow-auto rounded bg-black/60 p-1.5 font-mono text-[10px] text-foreground/80 whitespace-pre-wrap break-all">
+                      <div className="text-3xs text-muted mb-0.5">返回结果:</div>
+                      <pre className="max-h-36 overflow-auto rounded bg-black/60 p-1.5 font-mono text-3xs text-foreground/80 whitespace-pre-wrap break-all">
                         {typeof tool.result === "string" ? tool.result : JSON.stringify(tool.result, null, 2)}
                       </pre>
                     </div>
@@ -374,7 +374,7 @@ export function InspectorPanel() {
         {tab === "diff" ? (
           <div className="space-y-3">
             <div className="flex items-center justify-between pb-1 border-b border-border/40">
-              <div className="flex items-center gap-1 rounded bg-black/40 p-0.5 border border-border/60 text-[10px]">
+              <div className="flex items-center gap-1 rounded bg-black/40 p-0.5 border border-border/60 text-3xs">
                 <button
                   type="button"
                   onClick={() => setScope("session")}
@@ -437,7 +437,7 @@ export function InspectorPanel() {
           <div className="space-y-4">
             <div className="rounded-lg border border-border/60 bg-card/60 p-3 space-y-2">
               <div className="font-semibold text-foreground">会话元数据</div>
-              <div className="space-y-2 text-[11px]">
+              <div className="space-y-2 text-2xs">
                 <div className="flex items-center justify-between gap-1">
                   <span className="text-muted shrink-0">Session Key:</span>
                   <div className="flex items-center gap-1.5 min-w-0 max-w-[200px]">
@@ -463,7 +463,7 @@ export function InspectorPanel() {
                   <span className="text-muted shrink-0">Session ID:</span>
                   <div className="flex items-center gap-1.5 min-w-0 max-w-[200px]">
                     <span
-                      className="font-mono text-[10px] text-foreground/80 truncate select-all"
+                      className="font-mono text-3xs text-foreground/80 truncate select-all"
                       title={sessionId || "尚未生成"}
                     >
                       {sessionId || "尚未生成"}
@@ -565,7 +565,7 @@ export function InspectorPanel() {
                     return (
                       <div
                         key={s.id}
-                        className={`flex items-center justify-between rounded p-1.5 text-[10px] ${
+                        className={`flex items-center justify-between rounded p-1.5 text-3xs ${
                           isActive
                             ? "bg-emerald-500/10 border border-emerald-500/30"
                             : "bg-black/30 border border-border/40"
@@ -574,7 +574,7 @@ export function InspectorPanel() {
                         <div className="min-w-0 flex-1 pr-1.5">
                           <div className="flex items-center gap-1 font-mono truncate text-foreground/90">
                             {isActive ? (
-                              <span className="text-[9px] text-emerald-400 font-semibold shrink-0">
+                              <span className="text-3xs text-emerald-400 font-semibold shrink-0">
                                 [当前]
                               </span>
                             ) : null}
@@ -583,7 +583,7 @@ export function InspectorPanel() {
                             </span>
                           </div>
                           {s.name ? (
-                            <div className="text-muted truncate text-[9px] mt-0.5">{s.name}</div>
+                            <div className="text-muted truncate text-3xs mt-0.5">{s.name}</div>
                           ) : null}
                         </div>
                         <button
@@ -610,9 +610,9 @@ export function InspectorPanel() {
                 <HardDrive className="size-3.5 text-muted" />
                 <span>工作区目录</span>
               </div>
-              <div className="text-[11px] text-muted space-y-1">
+              <div className="text-2xs text-muted space-y-1">
                 <div>名称: <span className="text-foreground">{currentWs?.name || session?.workspaceId}</span></div>
-                <div className="font-mono text-[10px] break-all bg-black/40 p-1.5 rounded select-all">{currentWs?.path || "默认目录"}</div>
+                <div className="font-mono text-3xs break-all bg-black/40 p-1.5 rounded select-all">{currentWs?.path || "默认目录"}</div>
               </div>
             </div>
           </div>
@@ -639,16 +639,16 @@ function ThreadContextAudit({
         <div className="flex items-center justify-between">
           <div className="text-xs font-semibold">原始输入</div>
           {lastUser?.images && lastUser.images.length > 0 ? (
-            <span className="flex items-center gap-1 rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] font-medium text-emerald-400 border border-emerald-500/20">
+            <span className="flex items-center gap-1 rounded bg-emerald-500/10 px-1.5 py-0.5 text-3xs font-medium text-emerald-400 border border-emerald-500/20">
               <ImageIcon className="size-3" />
               <span>{lastUser.images.length} 张图片</span>
             </span>
           ) : null}
         </div>
-        <pre className="whitespace-pre-wrap break-words font-mono text-[11px] text-foreground/90">{lastUser?.text || "当前会话还没有用户输入"}</pre>
+        <pre className="whitespace-pre-wrap break-words font-mono text-2xs text-foreground/90">{lastUser?.text || "当前会话还没有用户输入"}</pre>
         {lastUser?.images && lastUser.images.length > 0 ? (
           <div className="space-y-1.5 pt-2 border-t border-border/40">
-            <div className="text-[10px] text-muted font-medium flex items-center gap-1">
+            <div className="text-3xs text-muted font-medium flex items-center gap-1">
               <ImageIcon className="size-3 text-muted/70" />
               <span>附带图片资源 ({lastUser.images.length})</span>
             </div>
@@ -672,7 +672,7 @@ function ThreadContextAudit({
                       className="max-h-36 w-full object-contain bg-black/20"
                       loading="lazy"
                     />
-                    <div className="px-1.5 py-0.5 text-[9px] text-muted/70 border-t border-border/40 bg-card/40 flex justify-between">
+                    <div className="px-1.5 py-0.5 text-3xs text-muted/70 border-t border-border/40 bg-card/40 flex justify-between">
                       <span>图 {idx + 1}</span>
                       <span>{img.mimeType.split("/")[1] || img.mimeType}</span>
                     </div>
@@ -686,19 +686,19 @@ function ThreadContextAudit({
       <section className="rounded-lg border border-border/60 bg-card/60 p-3 space-y-2">
         <div className="flex items-center justify-between">
           <div className="text-xs font-semibold">实际注入背景</div>
-          <span className="text-[10px] text-muted">{injected.length ? `${injected.length} 条` : "未注入"}</span>
+          <span className="text-3xs text-muted">{injected.length ? `${injected.length} 条` : "未注入"}</span>
         </div>
         {injected.length === 0 ? (
-          <p className="text-[11px] text-muted">连续与当前应用对话时不注入其他应用的结论。</p>
+          <p className="text-2xs text-muted">连续与当前应用对话时不注入其他应用的结论。</p>
         ) : (
           injected.map((turn) => (
             <div key={turn.id} className="rounded border border-border/50 bg-black/20 p-2 space-y-1">
-              <div className="flex items-center justify-between gap-2 text-[10px] text-muted">
+              <div className="flex items-center justify-between gap-2 text-3xs text-muted">
                 <span>{turn.appName}</span>
                 <span>{new Date(turn.timestamp).toLocaleString("zh-CN")}</span>
               </div>
-              <div className="text-[11px]"><span className="text-muted">用户：</span>{turn.userPrompt}</div>
-              <div className="text-[11px]"><span className="text-muted">回复：</span>{turn.replyText}</div>
+              <div className="text-2xs"><span className="text-muted">用户：</span>{turn.userPrompt}</div>
+              <div className="text-2xs"><span className="text-muted">回复：</span>{turn.replyText}</div>
             </div>
           ))
         )}

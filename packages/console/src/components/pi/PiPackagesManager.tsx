@@ -139,21 +139,21 @@ export function PiPackagesManager({ snap, onRefresh }: PiPackagesManagerProps) {
                       {rec.name}
                     </span>
                     {rec.installed ? (
-                      <span className="inline-flex items-center gap-1 text-[10px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-mono">
+                      <span className="inline-flex items-center gap-1 text-3xs text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded font-mono">
                         <Check className="size-3" />
                         已就绪
                       </span>
                     ) : (
-                      <span className="text-[10px] text-muted font-mono">未安装</span>
+                      <span className="text-3xs text-muted font-mono">未安装</span>
                     )}
                   </div>
-                  <p className="text-[11px] text-muted mt-1.5 line-clamp-2 leading-relaxed">
+                  <p className="text-2xs text-muted mt-1.5 line-clamp-2 leading-relaxed">
                     {rec.description}
                   </p>
                 </div>
 
                 <div className="mt-3 pt-2 border-t border-border/40 flex items-center justify-between">
-                  <code className="text-[10px] text-muted font-mono truncate max-w-[150px]">
+                  <code className="text-3xs text-muted font-mono truncate max-w-[150px]">
                     {rec.source}
                   </code>
                   {rec.installed ? (
@@ -161,7 +161,7 @@ export function PiPackagesManager({ snap, onRefresh }: PiPackagesManagerProps) {
                       variant="ghost"
                       size="sm"
                       onClick={() => void handleRemove(rec.source)}
-                      className="h-6 px-2 text-[10px] text-muted hover:text-destructive"
+                      className="h-6 px-2 text-3xs text-muted hover:text-destructive"
                     >
                       移除
                     </Button>
@@ -171,7 +171,7 @@ export function PiPackagesManager({ snap, onRefresh }: PiPackagesManagerProps) {
                       size="sm"
                       disabled={installing}
                       onClick={() => void handleQuickInstall(rec.source)}
-                      className="h-6 px-2 text-[10px] gap-1 text-emerald-400 hover:text-emerald-300 bg-emerald-500/15 border border-emerald-500/30"
+                      className="h-6 px-2 text-3xs gap-1 text-emerald-400 hover:text-emerald-300 bg-emerald-500/15 border border-emerald-500/30"
                     >
                       <Download className="size-3" />
                       一键安装
@@ -239,7 +239,7 @@ export function PiPackagesManager({ snap, onRefresh }: PiPackagesManagerProps) {
                     <div className="text-xs font-semibold text-foreground truncate font-mono">
                       {row.source}
                     </div>
-                    <code className="text-[10px] text-muted truncate block font-mono mt-0.5">
+                    <code className="text-3xs text-muted truncate block font-mono mt-0.5">
                       {row.scope || "global"}
                       {row.installedPath ? ` · ${row.installedPath}` : ""}
                     </code>

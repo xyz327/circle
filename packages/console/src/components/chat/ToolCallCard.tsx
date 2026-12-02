@@ -17,7 +17,7 @@ export function ToolCallCard({ tool }: { tool: HistoryToolCall }) {
     tool.status === "running" ? (
       <Loader2 className="size-3.5 animate-spin text-amber-400" />
     ) : tool.status === "error" ? (
-      <XCircle className="size-3.5 text-rose-400" />
+      <XCircle className="size-3.5 text-destructive" />
     ) : (
       <CheckCircle2 className="size-3.5 text-emerald-400" />
     );
@@ -31,7 +31,7 @@ export function ToolCallCard({ tool }: { tool: HistoryToolCall }) {
     : tool.name;
 
   return (
-    <div className="my-2 overflow-hidden rounded-md border border-border/60 bg-[#121212] font-mono text-xs shadow-xs">
+    <div className="my-2 overflow-hidden rounded-md border border-border/60 bg-sunken font-mono text-xs shadow-xs">
       <button
         type="button"
         onClick={() => setOpen(!open)}
@@ -49,8 +49,8 @@ export function ToolCallCard({ tool }: { tool: HistoryToolCall }) {
           <span className="truncate font-semibold text-foreground/90">{titleText}</span>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0 text-muted/70 text-[11px]">
-          <span className="uppercase text-[10px] tracking-wide">{tool.status}</span>
+        <div className="flex items-center gap-2 shrink-0 text-muted/70 text-2xs">
+          <span className="uppercase text-3xs tracking-wide">{tool.status}</span>
           <ChevronRight className={`size-3.5 transition-transform ${open ? "rotate-90" : ""}`} />
         </div>
       </button>
@@ -76,8 +76,8 @@ export function ToolCallCard({ tool }: { tool: HistoryToolCall }) {
             <>
               {tool.args && Object.keys(tool.args).length > 0 && !isBash ? (
                 <div>
-                  <div className="text-[11px] text-muted mb-1 font-sans">Parameters:</div>
-                  <pre className="max-h-40 overflow-auto rounded bg-card/40 p-2 text-[11px] text-muted/90">
+                  <div className="text-2xs text-muted mb-1 font-sans">Parameters:</div>
+                  <pre className="max-h-40 overflow-auto rounded bg-card/40 p-2 text-2xs text-muted/90">
                     {JSON.stringify(tool.args, null, 2)}
                   </pre>
                 </div>
@@ -85,8 +85,8 @@ export function ToolCallCard({ tool }: { tool: HistoryToolCall }) {
 
               {tool.result !== undefined ? (
                 <div>
-                  <div className="text-[11px] text-muted mb-1 font-sans">Output / Result:</div>
-                  <pre className="max-h-60 overflow-auto rounded bg-card/60 p-2 font-mono text-[11px] text-foreground/80 whitespace-pre-wrap border border-border/30">
+                  <div className="text-2xs text-muted mb-1 font-sans">Output / Result:</div>
+                  <pre className="max-h-60 overflow-auto rounded bg-card/60 p-2 font-mono text-2xs text-foreground/80 whitespace-pre-wrap border border-border/30">
                     {typeof tool.result === "string" ? tool.result : JSON.stringify(tool.result, null, 2)}
                   </pre>
                 </div>

@@ -45,7 +45,7 @@ export function ActivityBar() {
   }, []);
 
   return (
-    <nav className="flex h-full w-12 shrink-0 flex-col items-center justify-between border-r border-border bg-[#0a0a0a] py-3 text-muted select-none">
+    <nav className="flex h-full w-12 shrink-0 flex-col items-center justify-between border-r border-border bg-inset py-3 text-muted select-none">
       {/* Top Section */}
       <div className="flex flex-col items-center gap-4 w-full">
         {/* App Logo */}
@@ -117,7 +117,7 @@ export function ActivityBar() {
                 ? "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.6)]"
                 : sseStatus === "connecting"
                 ? "bg-amber-400 animate-pulse"
-                : "bg-rose-500"
+                : "bg-destructive"
             }`}
           />
         </div>

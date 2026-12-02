@@ -22,7 +22,7 @@ export function ThinkingBlock({ thought, isStreaming }: ThinkingBlockProps) {
           <Sparkles className={`size-3.5 ${isStreaming ? "animate-pulse text-amber-400" : "text-muted"}`} />
           <span>{isStreaming ? "正在思考中…" : "思考过程"}</span>
         </div>
-        <div className="flex items-center gap-1 text-[11px] text-muted/70">
+        <div className="flex items-center gap-1 text-2xs text-muted/70">
           <span>{open ? "收起" : "展开"}</span>
           <ChevronRight className={`size-3.5 transition-transform duration-200 ${open ? "rotate-90" : ""}`} />
         </div>

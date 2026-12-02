@@ -65,7 +65,7 @@ function ManualChatInput({
           commit();
           onDone();
         }}
-        className="h-8 px-2 text-[11px] text-muted hover:text-foreground rounded border border-border/60 hover:bg-card transition shrink-0"
+        className="h-8 px-2 text-2xs text-muted hover:text-foreground rounded border border-border/60 hover:bg-card transition shrink-0"
         title="切换为下拉选择"
       >
         下拉
@@ -150,11 +150,11 @@ export function BindingChatSelect({
                         : `${resolvedNames[0]} 等 ${values.length} 个群`}
                     </span>
                     {values.length === 1 ? (
-                      <span className="font-mono text-[10px] text-muted/60 shrink-0">
+                      <span className="font-mono text-3xs text-muted/60 shrink-0">
                         ({shortOriginId(values[0])})
                       </span>
                     ) : (
-                      <span className="rounded bg-emerald-500/15 px-1 text-[10px] font-mono text-emerald-300 shrink-0">
+                      <span className="rounded bg-emerald-500/15 px-1 text-3xs font-mono text-emerald-300 shrink-0">
                         {values.length}
                       </span>
                     )}
@@ -171,7 +171,7 @@ export function BindingChatSelect({
             <Popover.Content
               align="start"
               sideOffset={4}
-              className="z-50 w-[340px] max-w-[95vw] rounded-lg border border-border/80 bg-[#141414] p-2 shadow-2xl outline-hidden animate-in fade-in-0 zoom-in-95"
+              className="z-50 w-[340px] max-w-[95vw] rounded-lg border border-border/80 bg-background p-2 shadow-2xl outline-hidden animate-in fade-in-0 zoom-in-95"
             >
               {/* Search Input & Refresh */}
               <div className="flex items-center gap-1.5 pb-2 border-b border-border/50">
@@ -227,7 +227,7 @@ export function BindingChatSelect({
                     <Bot className="size-4 text-muted shrink-0" />
                     <div className="min-w-0">
                       <div className="font-medium text-xs">默认绑定 (全局兜底)</div>
-                      <div className="text-[10px] text-muted">所有未指定群规则的会话与私聊默认走此绑定</div>
+                      <div className="text-3xs text-muted">所有未指定群规则的会话与私聊默认走此绑定</div>
                     </div>
                   </div>
                   {isDefault ? <Check className="size-3.5 shrink-0 ml-2" /> : null}
@@ -248,7 +248,7 @@ export function BindingChatSelect({
                       <div className="font-medium truncate">
                         添加自定义群聊 ID: <strong>{query.trim()}</strong>
                       </div>
-                      <div className="text-[10px] text-muted">绑定未在当前群列表中的特定群</div>
+                      <div className="text-3xs text-muted">绑定未在当前群列表中的特定群</div>
                     </div>
                   </button>
                 ) : null}
@@ -256,7 +256,7 @@ export function BindingChatSelect({
                 {/* Joined groups */}
                 {filteredChats.length > 0 ? (
                   <div className="space-y-0.5 pt-1">
-                    <div className="px-2 py-1 text-[10px] font-medium text-muted/60">
+                    <div className="px-2 py-1 text-3xs font-medium text-muted/60">
                       机器人已加入的群聊 ({filteredChats.length}) · 可多选
                     </div>
                     {filteredChats.map((c) => {
@@ -284,7 +284,7 @@ export function BindingChatSelect({
                             </span>
                             <div className="min-w-0 flex-1">
                               <div className="font-medium truncate">{c.name}</div>
-                              <div className="font-mono text-[10px] text-muted/60 truncate">
+                              <div className="font-mono text-3xs text-muted/60 truncate">
                                 {c.id}
                               </div>
                             </div>
@@ -298,14 +298,14 @@ export function BindingChatSelect({
                 {!q && filteredChats.length === 0 ? (
                   <div className="py-4 text-center text-xs text-muted/70 space-y-1">
                     <div>暂未获取到该机器人加入的群聊</div>
-                    <div className="text-[10px]">可直接在搜索框输入 oc_… 自定义 ID</div>
+                    <div className="text-3xs">可直接在搜索框输入 oc_… 自定义 ID</div>
                   </div>
                 ) : null}
               </div>
 
               {/* Footer */}
               <div className="mt-1 flex items-center justify-between border-t border-border/50 px-1 pt-2">
-                <span className="text-[10px] text-muted/70">
+                <span className="text-3xs text-muted/70">
                   已选 {values.length} 个群{values.length === 0 ? "（默认绑定）" : ""}
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -313,7 +313,7 @@ export function BindingChatSelect({
                     <button
                       type="button"
                       onClick={() => onChange([])}
-                      className="rounded px-1.5 py-0.5 text-[10px] text-muted hover:text-rose-400 transition"
+                      className="rounded px-1.5 py-0.5 text-3xs text-muted hover:text-destructive transition"
                     >
                       清空
                     </button>
@@ -324,7 +324,7 @@ export function BindingChatSelect({
                       setOpen(false);
                       setQuery("");
                     }}
-                    className="rounded border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300 hover:bg-emerald-500/25 transition"
+                    className="rounded border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-3xs font-medium text-emerald-300 hover:bg-emerald-500/25 transition"
                   >
                     完成
                   </button>
@@ -337,7 +337,7 @@ export function BindingChatSelect({
         <button
           type="button"
           onClick={() => setManualMode(true)}
-          className="h-8 px-2 text-[11px] text-muted hover:text-foreground rounded border border-border/60 hover:bg-card transition shrink-0"
+          className="h-8 px-2 text-2xs text-muted hover:text-foreground rounded border border-border/60 hover:bg-card transition shrink-0"
           title="切换为文本输入模式"
         >
           <Edit3 className="size-3" />
@@ -350,14 +350,14 @@ export function BindingChatSelect({
           {values.map((id) => (
             <span
               key={id}
-              className="flex items-center gap-1 rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-300"
+              className="flex items-center gap-1 rounded border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-3xs text-emerald-300"
               title={id}
             >
               <span className="max-w-[110px] truncate">{nameOf(id) || shortOriginId(id)}</span>
               <button
                 type="button"
                 onClick={() => onChange(values.filter((v) => v !== id))}
-                className="text-emerald-300/70 hover:text-rose-400"
+                className="text-emerald-300/70 hover:text-destructive"
                 title="移除该群"
               >
                 <X className="size-2.5" />

@@ -46,7 +46,7 @@ export function FeishuBaseConfig({
               <option value="mention">仅当 @ 机器人时回复 (推荐 · 避免干扰群聊日常发言)</option>
               <option value="all">响应全部群消息 (全量监听模式)</option>
             </NativeSelect>
-            <p className="text-[11px] text-muted">
+            <p className="text-2xs text-muted">
               推荐选择「仅 @ 时回复」，确保机器人在群聊中只在被显式召唤时才触发推理任务。
             </p>
           </div>
@@ -61,7 +61,7 @@ export function FeishuBaseConfig({
               <option value="thread">话题回复 (推荐 · 回复收进话题，不刷屏群聊)</option>
               <option value="quote">引用回复 (回复直接出现在群聊时间线)</option>
             </NativeSelect>
-            <p className="text-[11px] text-muted">
+            <p className="text-2xs text-muted">
               话题回复会为每条触发消息开一个话题，后续追问都留在该话题里；已经在话题中的消息始终在原话题内回复。私聊不受影响。
             </p>
           </div>
@@ -80,7 +80,7 @@ export function FeishuBaseConfig({
                 value={reactEmoji}
                 onChange={(v) => onPatch("reactEmoji", v)}
               />
-              <p className="text-[11px] text-muted">
+              <p className="text-2xs text-muted">
                 机器人收到提问并开始处理时点在用户消息上的表情；留空表示不点表情。
               </p>
             </div>
@@ -91,7 +91,7 @@ export function FeishuBaseConfig({
                 value={resumeEmoji}
                 onChange={(v) => onPatch("resumeEmoji", v)}
               />
-              <p className="text-[11px] text-muted">
+              <p className="text-2xs text-muted">
                 服务重启后继续未完成回复时点在原消息上的表情；默认 OnIt，留空表示不点。
               </p>
             </div>
@@ -102,7 +102,7 @@ export function FeishuBaseConfig({
                 value={doneEmoji}
                 onChange={(v) => onPatch("doneEmoji", v)}
               />
-              <p className="text-[11px] text-muted">
+              <p className="text-2xs text-muted">
                 回复完全生成结束时点在用户消息上的表情；默认 DONE。
               </p>
             </div>

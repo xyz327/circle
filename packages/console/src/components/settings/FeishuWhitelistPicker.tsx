@@ -196,7 +196,7 @@ export function FeishuWhitelistPicker({
           type="button"
           onClick={() => void fetchCandidates()}
           disabled={loading}
-          className="flex items-center gap-1 text-[11px] text-muted hover:text-foreground transition disabled:opacity-50"
+          className="flex items-center gap-1 text-2xs text-muted hover:text-foreground transition disabled:opacity-50"
           title="刷新列表与名称"
         >
           <RefreshCw className={`size-3 ${loading ? "animate-spin" : ""}`} />
@@ -207,7 +207,7 @@ export function FeishuWhitelistPicker({
       {/* Selected Tags + Search Input Box */}
       <div
         onClick={() => inputRef.current?.focus()}
-        className="flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border border-border/80 bg-[#121212] p-1.5 focus-within:border-emerald-500/70 transition shadow-2xs relative"
+        className="flex min-h-10 w-full flex-wrap items-center gap-1.5 rounded-lg border border-border/80 bg-sunken p-1.5 focus-within:border-emerald-500/70 transition shadow-2xs relative"
       >
         {value.map((token) => {
           const resolved = nameMap[token];
@@ -225,7 +225,7 @@ export function FeishuWhitelistPicker({
                 {resolved || token}
               </span>
               {resolved ? (
-                <span className="font-mono text-[10px] text-muted/60 shrink-0" title={token}>
+                <span className="font-mono text-3xs text-muted/60 shrink-0" title={token}>
                   ({shortOriginId(token)})
                 </span>
               ) : null}
@@ -296,7 +296,7 @@ export function FeishuWhitelistPicker({
 
         {/* Dropdown Candidate Menu */}
         {isOpen ? (
-          <div className="absolute left-0 top-full z-50 mt-1.5 w-full rounded-lg border border-border/80 bg-[#161616] p-1 shadow-xl max-h-56 overflow-y-auto divide-y divide-border/30">
+          <div className="absolute left-0 top-full z-50 mt-1.5 w-full rounded-lg border border-border/80 bg-raised p-1 shadow-xl max-h-56 overflow-y-auto divide-y divide-border/30">
             {/* Custom Input Option */}
             {canAddCustom ? (
               <button
@@ -312,7 +312,7 @@ export function FeishuWhitelistPicker({
             {/* Candidates List */}
             {filteredCandidates.length > 0 ? (
               <div className="space-y-0.5 p-0.5">
-                <div className="px-2 py-1 text-[10px] font-medium text-muted/60">
+                <div className="px-2 py-1 text-3xs font-medium text-muted/60">
                   {kind === "group" ? "已加入的群聊" : "已知联系人"}
                 </div>
                 {filteredCandidates.map((c) => {
@@ -338,7 +338,7 @@ export function FeishuWhitelistPicker({
                           <User className="size-3.5 text-muted shrink-0" />
                         )}
                         <span className="truncate font-medium">{c.name}</span>
-                        <span className="font-mono text-[10px] text-muted/60 truncate">
+                        <span className="font-mono text-3xs text-muted/60 truncate">
                           ({c.id})
                         </span>
                       </div>
@@ -358,7 +358,7 @@ export function FeishuWhitelistPicker({
         ) : null}
       </div>
 
-      {helpText ? <p className="text-[11px] text-muted">{helpText}</p> : null}
+      {helpText ? <p className="text-2xs text-muted">{helpText}</p> : null}
     </div>
   );
 }

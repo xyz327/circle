@@ -365,7 +365,7 @@ export function TasksView() {
         </Card>
       ) : null}
 
-      {error ? <p className="mb-3 text-sm text-red-400">{error}</p> : null}
+      {error ? <p className="mb-3 text-sm text-destructive">{error}</p> : null}
 
       {tasks === null ? (
         <p className="text-sm text-muted">读取中…</p>

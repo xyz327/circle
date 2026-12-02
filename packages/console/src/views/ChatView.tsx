@@ -322,10 +322,12 @@ export function ChatView() {
   return (
     <section className="relative flex min-h-0 flex-1 flex-col bg-background">
       {/* Session Top Bar */}
-      <header className="flex h-12 shrink-0 items-center justify-between gap-3 border-b border-border bg-card/40 px-4 text-xs">
+      <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-card/40 px-4 text-xs">
         <div className="flex items-center gap-3 min-w-0 flex-1">
           {/* Title & Badges */}
           <div className="flex items-center gap-2 shrink-0 max-w-[220px] lg:max-w-[340px] truncate">
+            <span className="text-sm font-semibold tracking-tight text-foreground">会话</span>
+            <span className="text-muted/40">/</span>
             {session?.running ? (
               <span className="relative flex size-2 shrink-0" title="正在运行推理/执行工具">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -338,21 +340,21 @@ export function ChatView() {
             <span className="font-semibold text-foreground text-sm truncate" title={title}>{title}</span>
 
             {session?.running ? (
-              <Badge className="bg-emerald-500/15 text-emerald-400 shrink-0 py-0 text-[10px]">运行中</Badge>
+              <Badge className="bg-emerald-500/15 text-emerald-400 shrink-0 py-0 text-3xs">运行中</Badge>
             ) : null}
 
             {session?.queued && session.queued > 0 ? (
-              <Badge className="bg-amber-500/15 text-amber-400 shrink-0 py-0 text-[10px]">排队 {session.queued}</Badge>
+              <Badge className="bg-amber-500/15 text-amber-400 shrink-0 py-0 text-3xs">排队 {session.queued}</Badge>
             ) : null}
 
             {session?.from?.channel ? (
-              <span className="rounded bg-card px-1.5 py-0.5 text-[10px] text-muted border border-border shrink-0">
+              <span className="rounded bg-card px-1.5 py-0.5 text-3xs text-muted border border-border shrink-0">
                 {originChannelLabel(session.from.channel)} · {originKindLabel(session.from.kind)}
               </span>
             ) : null}
 
             {session?.app ? (
-              <span className="rounded bg-card px-1.5 py-0.5 text-[10px] text-muted border border-border shrink-0">
+              <span className="rounded bg-card px-1.5 py-0.5 text-3xs text-muted border border-border shrink-0">
                 {session.app.name}
               </span>
             ) : null}
@@ -364,7 +366,7 @@ export function ChatView() {
                   void navigator.clipboard.writeText(session.currentId!);
                   toast.success("已复制会话 ID");
                 }}
-                className="hidden xl:inline-flex items-center gap-1 rounded bg-card px-1.5 py-0.5 text-[10px] font-mono text-muted hover:text-foreground border border-border shrink-0 transition"
+                className="hidden xl:inline-flex items-center gap-1 rounded bg-card px-1.5 py-0.5 text-3xs font-mono text-muted hover:text-foreground border border-border shrink-0 transition"
                 title={`会话 ID: ${session.currentId} (点击复制)`}
               >
                 <Hash className="size-2.5 text-emerald-400" />
@@ -394,7 +396,7 @@ export function ChatView() {
             {currentWs ? (
               <div className="flex items-center gap-1.5 min-w-0 flex-1">
                 <code
-                  className="flex-1 min-w-0 text-[11px] font-mono text-muted/90 bg-black/40 px-2 py-0.5 rounded border border-border/40 truncate select-all"
+                  className="flex-1 min-w-0 text-2xs font-mono text-muted/90 bg-black/40 px-2 py-0.5 rounded border border-border/40 truncate select-all"
                   title={currentWs.path}
                 >
                   {currentWs.path}
@@ -415,7 +417,7 @@ export function ChatView() {
 
             {/* Time ago badge in header */}
             {session?.updatedAt || session?.createdAt ? (
-              <span className="text-[11px] text-muted/60 font-mono shrink-0 hidden lg:inline">
+              <span className="text-2xs text-muted/60 font-mono shrink-0 hidden lg:inline">
                 活跃: {formatTimeAgo(session.updatedAt || session.createdAt)}
               </span>
             ) : null}

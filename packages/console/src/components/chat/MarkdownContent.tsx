@@ -27,26 +27,26 @@ const CodeBlock = memo(function CodeBlock({ language, code }: CodeBlockProps) {
   const lang = (language || "text").toLowerCase().replace(/^language-/, "");
 
   return (
-    <div className="group relative my-3 overflow-hidden rounded-lg border border-border/60 bg-[#111111]">
+    <div className="group relative my-3 overflow-hidden rounded-lg border border-border/60 bg-sunken">
       <div className="flex items-center justify-between border-b border-border/40 bg-card/60 px-3.5 py-1.5 text-xs text-muted">
-        <span className="font-mono text-[11px] text-muted/80">{lang}</span>
+        <span className="font-mono text-2xs text-muted/80">{lang}</span>
         <button
           type="button"
           onClick={copyCode}
-          className="flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-muted transition hover:bg-border/40 hover:text-foreground"
+          className="flex items-center gap-1 rounded px-1.5 py-0.5 text-2xs text-muted transition hover:bg-border/40 hover:text-foreground"
           title="复制代码"
         >
           {copied ? <Check className="size-3 text-emerald-400" /> : <Copy className="size-3" />}
           <span>{copied ? "已复制" : "复制"}</span>
         </button>
       </div>
-      <div className="max-h-[500px] overflow-auto p-3 text-[13px] font-mono leading-relaxed">
+      <div className="max-h-[500px] overflow-auto p-3 text-xs font-mono leading-relaxed">
         <Highlight theme={themes.vsDark} code={code.trimEnd()} language={lang}>
           {({ className, style, tokens, getLineProps, getTokenProps }) => (
             <pre className={className} style={{ ...style, background: "transparent", margin: 0 }}>
               {tokens.map((line, i) => (
                 <div key={i} {...getLineProps({ line })} className="table-row">
-                  <span className="table-cell select-none pr-4 text-right text-[11px] text-muted/30">
+                  <span className="table-cell select-none pr-4 text-right text-2xs text-muted/30">
                     {i + 1}
                   </span>
                   <span className="table-cell">
@@ -77,7 +77,7 @@ const MARKDOWN_COMPONENTS: Components = {
     }
     return (
       <code
-        className="rounded border border-border/40 bg-card px-1.5 py-0.5 font-mono text-[12px] text-emerald-400"
+        className="rounded border border-border/40 bg-card px-1.5 py-0.5 font-mono text-xs text-emerald-400"
         {...props}
       >
         {children}

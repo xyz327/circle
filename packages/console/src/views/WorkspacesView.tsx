@@ -99,7 +99,7 @@ export function WorkspacesView() {
     <Page>
       <div className="flex items-center gap-2 mb-1">
         <FolderGit2 className="size-5 text-emerald-400" />
-        <PageTitle>工作区中心 (Workspaces)</PageTitle>
+        <PageTitle>工作区</PageTitle>
       </div>
       <PageLede>
         命名的代码根目录。Home 始终存在且作为系统默认兜底。会话挂载到工作区后，Agent 的 bash 命令与文件读写均以此目录为 CWD 执行。每个工作区可独立拥有 .circle 与 .pi 配置、专属 MCP 服务、本地技能与 AGENTS.md 指令。
@@ -158,24 +158,24 @@ export function WorkspacesView() {
                           <Badge className="bg-blue-500/15 text-blue-400 border-blue-500/30">默认工作区</Badge>
                         ) : null}
                         {summary?.isGit ? (
-                          <Badge className="bg-orange-500/15 text-orange-400 border-orange-500/30 gap-1 text-[11px]">
+                          <Badge className="bg-orange-500/15 text-orange-400 border-orange-500/30 gap-1 text-2xs">
                             <GitBranch className="size-3" />
                             Git
                           </Badge>
                         ) : null}
                         {summary?.exists === false ? (
-                          <Badge className="bg-rose-500/15 text-rose-400 border-rose-500/30 gap-1 text-[11px]">
+                          <Badge className="bg-destructive/15 text-destructive border-destructive/30 gap-1 text-2xs">
                             <AlertTriangle className="size-3" />
                             目录不存在
                           </Badge>
                         ) : (
-                          <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 gap-1 text-[11px]">
+                          <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/20 gap-1 text-2xs">
                             <CheckCircle2 className="size-3" />
                             目录正常
                           </Badge>
                         )}
                         {mountedCount > 0 ? (
-                          <span className="rounded bg-black/40 px-1.5 py-0.5 text-[11px] text-muted">
+                          <span className="rounded bg-black/40 px-1.5 py-0.5 text-2xs text-muted">
                             挂载会话: {mountedCount}
                           </span>
                         ) : null}
@@ -217,45 +217,45 @@ export function WorkspacesView() {
 
                   {/* Config Overview Badges */}
                   <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-border/40 text-xs">
-                    <span className="text-[11px] text-muted/80">工作区配置状态:</span>
+                    <span className="text-2xs text-muted/80">工作区配置状态:</span>
                     {summary?.hasCircleConfig ? (
-                      <span className="inline-flex items-center gap-1 rounded bg-sky-500/15 px-2 py-0.5 text-[11px] font-medium text-sky-400 border border-sky-500/30">
+                      <span className="inline-flex items-center gap-1 rounded bg-sky-500/15 px-2 py-0.5 text-2xs font-medium text-sky-400 border border-sky-500/30">
                         <Sliders className="size-3" />
                         .circle 配置生效
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded bg-black/30 px-2 py-0.5 text-[11px] text-muted/70">
+                      <span className="inline-flex items-center gap-1 rounded bg-black/30 px-2 py-0.5 text-2xs text-muted/70">
                         .circle 继承全局
                       </span>
                     )}
 
                     {summary?.hasPiSettings ? (
-                      <span className="inline-flex items-center gap-1 rounded bg-purple-500/15 px-2 py-0.5 text-[11px] font-medium text-purple-400 border border-purple-500/30">
+                      <span className="inline-flex items-center gap-1 rounded bg-purple-500/15 px-2 py-0.5 text-2xs font-medium text-purple-400 border border-purple-500/30">
                         <Cpu className="size-3" />
                         .pi 设置生效
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 rounded bg-black/30 px-2 py-0.5 text-[11px] text-muted/70">
+                      <span className="inline-flex items-center gap-1 rounded bg-black/30 px-2 py-0.5 text-2xs text-muted/70">
                         .pi 继承全局
                       </span>
                     )}
 
                     {summary && summary.mcpCount > 0 ? (
-                      <span className="inline-flex items-center gap-1 rounded bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-400 border border-amber-500/30">
+                      <span className="inline-flex items-center gap-1 rounded bg-amber-500/15 px-2 py-0.5 text-2xs font-medium text-amber-400 border border-amber-500/30">
                         <Server className="size-3" />
                         {summary.mcpCount} 个 MCP 服务
                       </span>
                     ) : null}
 
                     {summary && summary.skillsCount > 0 ? (
-                      <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-400 border border-emerald-500/30">
+                      <span className="inline-flex items-center gap-1 rounded bg-emerald-500/15 px-2 py-0.5 text-2xs font-medium text-emerald-400 border border-emerald-500/30">
                         <Sparkles className="size-3" />
                         {summary.skillsCount} 个本地技能
                       </span>
                     ) : null}
 
                     {summary?.hasAgentsMd ? (
-                      <span className="inline-flex items-center gap-1 rounded bg-indigo-500/15 px-2 py-0.5 text-[11px] font-medium text-indigo-400 border border-indigo-500/30">
+                      <span className="inline-flex items-center gap-1 rounded bg-indigo-500/15 px-2 py-0.5 text-2xs font-medium text-indigo-400 border border-indigo-500/30">
                         <FileText className="size-3" />
                         AGENTS.md 指令
                       </span>

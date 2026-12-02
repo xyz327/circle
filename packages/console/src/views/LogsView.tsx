@@ -14,6 +14,7 @@ import {
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Segmented } from "@/components/ui/segmented";
 import { rpc } from "@/lib/rpc";
 import { sse } from "@/lib/sse";
 
@@ -189,72 +190,54 @@ export function LogsView() {
   return (
     <div className="flex h-full min-h-0 flex-1 flex-col bg-background">
       {/* Top Header & Tab Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card/40 px-6 py-2.5 text-xs">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card/40 px-6 py-3 text-xs">
+        <div className="flex items-center gap-4">
+          <h1 className="text-xl font-semibold tracking-tight">日志</h1>
           {/* Tab Selector */}
-          <div className="flex rounded-md border border-border/80 bg-background/80 p-0.5">
-            <button
-              type="button"
-              onClick={() => setActiveTab("logs")}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs transition ${
-                activeTab === "logs"
-                  ? "bg-white/10 text-foreground font-semibold shadow-xs"
-                  : "text-muted hover:text-foreground"
-              }`}
-            >
-              <Terminal className="size-3.5 text-emerald-400" />
-              <span>Gateway 实时日志</span>
-              <span className="rounded bg-card px-1.5 py-0.2 text-[10px] text-muted border border-border">
-                {filtered.length} 行
-              </span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveTab("audits")}
-              className={`flex items-center gap-1.5 px-3 py-1 rounded text-xs transition ${
-                activeTab === "audits"
-                  ? "bg-white/10 text-foreground font-semibold shadow-xs"
-                  : "text-muted hover:text-foreground"
-              }`}
-            >
-              <ShieldCheck className="size-3.5 text-cyan-400" />
-              <span>下载审计记录</span>
-              {audits.length > 0 && (
-                <span className="rounded bg-card px-1.5 py-0.2 text-[10px] text-muted border border-border">
-                  {filteredAudits.length}
-                </span>
-              )}
-            </button>
-          </div>
+          <Segmented
+            size="md"
+            value={activeTab}
+            onChange={setActiveTab}
+            options={[
+              {
+                value: "logs",
+                label: "Gateway 实时日志",
+                icon: <Terminal className="size-3.5 text-emerald-400" />,
+                badge: (
+                  <span className="rounded border border-border bg-background px-1.5 py-0.2 text-2xs text-muted">
+                    {filtered.length} 行
+                  </span>
+                ),
+              },
+              {
+                value: "audits",
+                label: "下载审计记录",
+                icon: <ShieldCheck className="size-3.5 text-sky-400" />,
+                badge:
+                  audits.length > 0 ? (
+                    <span className="rounded border border-border bg-background px-1.5 py-0.2 text-2xs text-muted">
+                      {filteredAudits.length}
+                    </span>
+                  ) : undefined,
+              },
+            ]}
+          />
         </div>
 
         {/* Tab-Specific Toolbar Controls */}
         {activeTab === "logs" ? (
           <div className="flex items-center gap-2">
             {/* Level Filter */}
-            <div className="flex rounded-md border border-border/80 bg-card p-0.5 text-[11px]">
-              {(
-                [
-                  { id: "all", label: "全部" },
-                  { id: "error", label: "Error" },
-                  { id: "warn", label: "Warn" },
-                  { id: "info", label: "Info" },
-                ] as const
-              ).map((l) => (
-                <button
-                  key={l.id}
-                  type="button"
-                  onClick={() => setFilterLevel(l.id)}
-                  className={`px-2 py-0.5 rounded transition ${
-                    filterLevel === l.id
-                      ? "bg-white/10 text-foreground font-medium"
-                      : "text-muted hover:text-foreground"
-                  }`}
-                >
-                  {l.label}
-                </button>
-              ))}
-            </div>
+            <Segmented
+              value={filterLevel}
+              onChange={setFilterLevel}
+              options={[
+                { value: "all", label: "全部" },
+                { value: "error", label: "Error" },
+                { value: "warn", label: "Warn" },
+                { value: "info", label: "Info" },
+              ]}
+            />
 
             {/* Search Box */}
             <div className="relative w-44 sm:w-56">
@@ -313,58 +296,31 @@ export function LogsView() {
         ) : (
           <div className="flex items-center gap-2">
             {/* Status Filter */}
-            <div className="flex rounded-md border border-border/80 bg-card p-0.5 text-[11px]">
-              {(
-                [
-                  { id: "all", label: "全部" },
-                  { id: "success", label: "成功 (200)" },
-                  { id: "failed", label: "异常 / 拦截" },
-                ] as const
-              ).map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => setAuditStatusFilter(s.id)}
-                  className={`px-2 py-0.5 rounded transition ${
-                    auditStatusFilter === s.id
-                      ? "bg-white/10 text-foreground font-medium"
-                      : "text-muted hover:text-foreground"
-                  }`}
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
+            <Segmented
+              value={auditStatusFilter}
+              onChange={setAuditStatusFilter}
+              options={[
+                { value: "all", label: "全部" },
+                { value: "success", label: "成功 (200)" },
+                { value: "failed", label: "异常 / 拦截" },
+              ]}
+            />
 
-            {/* Type Filter */}
-            <div className="flex rounded-md border border-border/80 bg-card p-0.5 text-[11px]">
-              {(
-                [
-                  { id: "all", label: "全部类型" },
-                  { id: "reply", label: "普通回复" },
-                  { id: "case", label: "排查报告" },
-                ] as const
-              ).map((t) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => setAuditTypeFilter(t.id)}
-                  className={`px-2 py-0.5 rounded transition ${
-                    auditTypeFilter === t.id
-                      ? "bg-white/10 text-foreground font-medium"
-                      : "text-muted hover:text-foreground"
-                  }`}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
+            <Segmented
+              value={auditTypeFilter}
+              onChange={setAuditTypeFilter}
+              options={[
+                { value: "all", label: "全部类型" },
+                { value: "reply", label: "普通回复" },
+                { value: "case", label: "排查报告" },
+              ]}
+            />
 
             {/* Days Filter */}
             <select
               value={auditDays}
               onChange={(e) => setAuditDays(Number(e.target.value))}
-              className="rounded border border-border/80 bg-card py-1 px-2 text-[11px] text-foreground focus:outline-hidden"
+              className="rounded border border-border/80 bg-card py-1 px-2 text-2xs text-foreground focus:outline-hidden"
             >
               <option value={7}>近 7 天</option>
               <option value={14}>近 14 天</option>
@@ -379,7 +335,7 @@ export function LogsView() {
                 value={auditSearch}
                 placeholder="搜索 IP / 群聊 / 文件…"
                 onChange={(e) => setAuditSearch(e.target.value)}
-                className="w-full rounded border border-border/80 bg-card py-1 pl-7 pr-6 text-xs text-foreground placeholder:text-muted/50 focus:border-cyan-500/60 focus:outline-hidden"
+                className="w-full rounded border border-border/80 bg-card py-1 pl-7 pr-6 text-xs text-foreground placeholder:text-muted/50 focus:border-accent/60 focus:outline-hidden"
               />
               {auditSearch ? (
                 <button
@@ -412,7 +368,7 @@ export function LogsView() {
         /* Terminal Output Area */
         <div
           ref={scrollRef}
-          className="flex-1 overflow-auto bg-[#0a0a0a] p-4 font-mono text-xs leading-relaxed"
+          className="flex-1 overflow-auto bg-inset p-4 font-mono text-xs leading-relaxed"
         >
           {filtered.length === 0 ? (
             <div className="py-24 text-center text-muted">暂无日志输出</div>
@@ -421,7 +377,7 @@ export function LogsView() {
               {filtered.map((log) => {
                 const color =
                   log.level === "error"
-                    ? "text-rose-400 bg-rose-950/20"
+                    ? "text-destructive bg-destructive/10"
                     : log.level === "warn"
                     ? "text-amber-400 bg-amber-950/20"
                     : log.level === "debug"
@@ -450,7 +406,7 @@ export function LogsView() {
             </div>
           ) : (
             <div className="space-y-2">
-              <div className="grid grid-cols-12 gap-3 px-4 py-2 text-[11px] font-medium text-muted border-b border-border/60">
+              <div className="grid grid-cols-12 gap-3 px-4 py-2 text-2xs font-medium text-muted border-b border-border/60">
                 <div className="col-span-2">时间戳</div>
                 <div className="col-span-1">状态</div>
                 <div className="col-span-1">类型</div>
@@ -464,7 +420,7 @@ export function LogsView() {
                 const statusColor = isSuccess
                   ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
                   : item.status === 403
-                  ? "bg-rose-500/10 text-rose-400 border-rose-500/30"
+                  ? "bg-destructive/10 text-destructive border-destructive/30"
                   : "bg-amber-500/10 text-amber-400 border-amber-500/30";
 
                 return (
@@ -473,13 +429,13 @@ export function LogsView() {
                     className="grid grid-cols-12 gap-3 items-center px-4 py-3 rounded-lg border border-border/70 bg-card/40 hover:bg-card/70 transition text-xs font-mono"
                   >
                     {/* Timestamp */}
-                    <div className="col-span-2 text-foreground/80 text-[11px]">
+                    <div className="col-span-2 text-foreground/80 text-2xs">
                       {formatTime(item.timestamp || item.at)}
                     </div>
 
                     {/* Status Badge */}
                     <div className="col-span-1">
-                      <Badge className={`text-[10px] px-1.5 py-0.5 border font-semibold ${statusColor}`}>
+                      <Badge className={`text-3xs px-1.5 py-0.5 border font-semibold ${statusColor}`}>
                         {item.status}
                       </Badge>
                     </div>
@@ -487,7 +443,7 @@ export function LogsView() {
                     {/* Type Badge */}
                     <div className="col-span-1">
                       <Badge
-                        className={`text-[10px] px-1.5 py-0.5 border ${
+                        className={`text-3xs px-1.5 py-0.5 border ${
                           item.type === "case"
                             ? "bg-cyan-500/10 text-cyan-400 border-cyan-500/30"
                             : "bg-indigo-500/10 text-indigo-400 border-indigo-500/30"
@@ -505,10 +461,10 @@ export function LogsView() {
                           {item.filename || item.targetId}
                         </span>
                       </div>
-                      <div className="text-[11px] text-muted flex items-center gap-2 mt-0.5">
+                      <div className="text-2xs text-muted flex items-center gap-2 mt-0.5">
                         <span>大小: {formatBytes(item.sizeBytes)}</span>
                         {item.error && (
-                          <span className="text-rose-400 truncate" title={item.error}>
+                          <span className="text-destructive truncate" title={item.error}>
                             原因: {item.error}
                           </span>
                         )}
@@ -516,14 +472,14 @@ export function LogsView() {
                     </div>
 
                     {/* Feishu Attribution & User Identity */}
-                    <div className="col-span-3 min-w-0 text-[11px] text-muted space-y-0.5">
+                    <div className="col-span-3 min-w-0 text-2xs text-muted space-y-0.5">
                       {item.userName ? (
                         <div className="flex items-center gap-1.5 truncate">
                           <span className="font-semibold text-emerald-400 font-sans">{item.userName}</span>
                           {item.authMode === "feishu_oauth" && (
-                            <span className="rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 px-1 text-[9px] font-sans">SSO免登</span>
+                            <span className="rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 px-1 text-3xs font-sans">SSO免登</span>
                           )}
-                          {item.userOpenId && <span className="text-[10px] text-muted/60 font-mono truncate">({item.userOpenId})</span>}
+                          {item.userOpenId && <span className="text-3xs text-muted/60 font-mono truncate">({item.userOpenId})</span>}
                         </div>
                       ) : null}
                       {item.chatId ? (
@@ -543,12 +499,12 @@ export function LogsView() {
                     </div>
 
                     {/* Client IP & User Agent */}
-                    <div className="col-span-2 min-w-0 text-[11px] space-y-0.5">
+                    <div className="col-span-2 min-w-0 text-2xs space-y-0.5">
                       <div className="text-foreground/90 font-mono font-medium truncate" title={item.clientIp}>
                         {item.clientIp}
                       </div>
                       {item.userAgent && (
-                        <div className="text-muted/60 truncate font-sans text-[10px]" title={item.userAgent}>
+                        <div className="text-muted/60 truncate font-sans text-3xs" title={item.userAgent}>
                           {item.userAgent}
                         </div>
                       )}

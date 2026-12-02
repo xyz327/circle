@@ -612,7 +612,7 @@ export function WorkspaceConfigManager({
 
   if (!detail) {
     return (
-      <Card className="border-red-500/30 bg-red-500/10 p-6 text-red-400">
+      <Card className="border-destructive/30 bg-destructive/10 p-6 text-destructive">
         <p>未找到该工作区的配置信息。</p>
         <Button variant="secondary" size="sm" onClick={onClose} className="mt-3">
           关闭面板
@@ -677,7 +677,7 @@ export function WorkspaceConfigManager({
                   目录就绪
                 </Badge>
               ) : (
-                <Badge className="bg-rose-500/15 text-rose-400 border-rose-500/30 gap-1">
+                <Badge className="bg-destructive/15 text-destructive border-destructive/30 gap-1">
                   <AlertTriangle className="size-3" />
                   目录不存在
                 </Badge>
@@ -710,7 +710,7 @@ export function WorkspaceConfigManager({
 
         {/* Missing directory alert */}
         {!workspace.exists && (
-          <div className="mt-4 rounded-md border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300 flex items-center justify-between gap-3">
+          <div className="mt-4 rounded-md border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <AlertTriangle className="size-4 shrink-0" />
               <span>本地文件系统中不存在此工作区目录，会话挂载后将无法创建文件或运行终端命令。</span>
@@ -735,9 +735,9 @@ export function WorkspaceConfigManager({
           <Sliders className="size-3.5" />
           <span>Circle 配置 (.circle)</span>
           {circle.exists ? (
-            <span className="rounded bg-sky-500/20 px-1 py-0.2 text-[10px] text-sky-300">独立</span>
+            <span className="rounded bg-sky-500/20 px-1 py-0.2 text-3xs text-sky-300">独立</span>
           ) : (
-            <span className="rounded bg-black/30 px-1 py-0.2 text-[10px] text-muted">继承全局</span>
+            <span className="rounded bg-black/30 px-1 py-0.2 text-3xs text-muted">继承全局</span>
           )}
         </button>
 
@@ -752,9 +752,9 @@ export function WorkspaceConfigManager({
           <Cpu className="size-3.5" />
           <span>Pi 设置 (.pi/settings)</span>
           {pi.settings.exists ? (
-            <span className="rounded bg-purple-500/20 px-1 py-0.2 text-[10px] text-purple-300">独立</span>
+            <span className="rounded bg-purple-500/20 px-1 py-0.2 text-3xs text-purple-300">独立</span>
           ) : (
-            <span className="rounded bg-black/30 px-1 py-0.2 text-[10px] text-muted">继承全局</span>
+            <span className="rounded bg-black/30 px-1 py-0.2 text-3xs text-muted">继承全局</span>
           )}
         </button>
 
@@ -793,7 +793,7 @@ export function WorkspaceConfigManager({
           <FileText className="size-3.5" />
           <span>Agent 指令 (AGENTS.md)</span>
           {pi.agentsMd.exists && (
-            <span className="rounded bg-indigo-500/20 px-1 py-0.2 text-[10px] text-indigo-300">已生效</span>
+            <span className="rounded bg-indigo-500/20 px-1 py-0.2 text-3xs text-indigo-300">已生效</span>
           )}
         </button>
       </div>
@@ -855,7 +855,7 @@ export function WorkspaceConfigManager({
                     value={circleModel}
                     onChange={setCircleModel}
                   />
-                  <span className="text-[11px] text-muted">
+                  <span className="text-2xs text-muted">
                     未指定时将继承全局 ~/.circle/config.json 或 Pi 默认模型。
                   </span>
                 </div>
@@ -866,7 +866,7 @@ export function WorkspaceConfigManager({
                     value={circleFallbacks}
                     onChange={setCircleFallbacks}
                   />
-                  <span className="text-[11px] text-muted">
+                  <span className="text-2xs text-muted">
                     主模型报错或超额时自动按序降级重试。
                   </span>
                 </div>
@@ -897,7 +897,7 @@ export function WorkspaceConfigManager({
                     placeholder="输入 .circle/cases/、reports/*.md 后按回车"
                     aria-label="工作区安全写入白名单路径"
                   />
-                  <span className="text-[11px] text-muted">
+                  <span className="text-2xs text-muted">
                     定义在排查只读模式（Triage Mode）下放行写入的目录或文件规则（支持前缀与通配符，如 .circle/cases/、reports/*.md）。
                   </span>
                 </div>
@@ -910,7 +910,7 @@ export function WorkspaceConfigManager({
                     placeholder="留空则用全局配置的默认清单"
                     aria-label="工作区受保护目录"
                   />
-                  <span className="text-[11px] text-muted">
+                  <span className="text-2xs text-muted">
                     可写模式下禁止变更的目录或文件规则（支持前缀与通配符）。留空时继承全局 ~/.circle/config.json 的 protectedWritePaths，再没有则用内置默认。
                   </span>
                 </div>
@@ -1004,7 +1004,7 @@ export function WorkspaceConfigManager({
                       onChange={(e) => setPiDefaultProvider(e.target.value)}
                       placeholder="如 anthropic, openai, cursor, deepseek"
                     />
-                    <div className="flex flex-wrap gap-1 text-[11px] text-muted">
+                    <div className="flex flex-wrap gap-1 text-2xs text-muted">
                       快捷填充:
                       {["anthropic", "openai", "openrouter", "deepseek", "cursor", "ollama"].map((p) => (
                         <button
@@ -1108,11 +1108,11 @@ export function WorkspaceConfigManager({
                     {pi.mcp.servers.length} 个服务
                   </Badge>
                   {pi.mcp.source === "root" ? (
-                    <Badge className="bg-amber-500/15 text-amber-400 border-amber-500/30 text-[10px]">
+                    <Badge className="bg-amber-500/15 text-amber-400 border-amber-500/30 text-3xs">
                       根目录 .mcp.json 回退
                     </Badge>
                   ) : pi.mcp.exists ? (
-                    <Badge className="bg-emerald-500/15 text-emerald-400 border-emerald-500/30 text-[10px]">
+                    <Badge className="bg-emerald-500/15 text-emerald-400 border-emerald-500/30 text-3xs">
                       .pi/mcp.json 生效
                     </Badge>
                   ) : null}
@@ -1274,14 +1274,14 @@ export function WorkspaceConfigManager({
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2">
                           <span className="font-semibold text-sm text-foreground">{s.name}</span>
-                          <Badge className="bg-amber-500/15 text-amber-400 border-amber-500/30 text-[10px]">
+                          <Badge className="bg-amber-500/15 text-amber-400 border-amber-500/30 text-3xs">
                             {s.type}
                           </Badge>
-                          <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20 text-[10px]">
+                          <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20 text-3xs">
                             {s.exposure}
                           </Badge>
                           {!s.enabled && (
-                            <Badge className="bg-rose-500/15 text-rose-400 border-rose-500/30 text-[10px]">
+                            <Badge className="bg-destructive/15 text-destructive border-destructive/30 text-3xs">
                               已停用
                             </Badge>
                           )}
@@ -1378,7 +1378,7 @@ export function WorkspaceConfigManager({
                   <div className="flex items-center justify-between rounded-md border border-border/80 p-3 bg-card/40">
                     <div className="space-y-0.5">
                       <Label className="text-xs font-semibold">禁止模型主动调用 (disable-model-invocation)</Label>
-                      <p className="text-[11px] text-muted">
+                      <p className="text-2xs text-muted">
                         若启用，则此技能仅能通过手动命令 / 指令调用，Agent 在普通对话中不会自动触发。
                       </p>
                     </div>
@@ -1424,11 +1424,11 @@ export function WorkspaceConfigManager({
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2">
                           <span className="font-semibold text-sm text-foreground">{s.name}</span>
-                          <Badge className="bg-emerald-500/15 text-emerald-400 border-emerald-500/30 text-[10px]">
+                          <Badge className="bg-emerald-500/15 text-emerald-400 border-emerald-500/30 text-3xs">
                             项目级
                           </Badge>
                           {s.disableModelInvocation && (
-                            <Badge className="bg-rose-500/15 text-rose-400 border-rose-500/30 text-[10px]">
+                            <Badge className="bg-destructive/15 text-destructive border-destructive/30 text-3xs">
                               仅手动
                             </Badge>
                           )}

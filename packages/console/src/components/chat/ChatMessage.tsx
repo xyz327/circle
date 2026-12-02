@@ -25,7 +25,7 @@ export const ChatMessage = memo(function ChatMessage({ turn, isStreaming, onInsp
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-semibold text-foreground/90">Operator</span>
             {turn.timestamp ? (
-              <span className="text-[10px] text-muted/60">
+              <span className="text-3xs text-muted/60">
                 {new Date(turn.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
               </span>
             ) : null}
@@ -81,19 +81,19 @@ export const ChatMessage = memo(function ChatMessage({ turn, isStreaming, onInsp
             <span className="text-xs font-semibold text-emerald-400">Circle</span>
             {turn.model ? (
               <span
-                className="rounded bg-black/40 px-1.5 py-0.5 font-mono text-[9px] text-muted/80 border border-border/40"
+                className="rounded bg-black/40 px-1.5 py-0.5 font-mono text-3xs text-muted/80 border border-border/40"
                 title={`执行模型: ${turn.provider ? turn.provider + "/" : ""}${turn.model}`}
               >
                 {turn.provider ? `${turn.provider}/${turn.model}` : turn.model}
               </span>
             ) : null}
             {turn.timestamp ? (
-              <span className="text-[10px] text-muted/60">
+              <span className="text-3xs text-muted/60">
                 {new Date(turn.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
               </span>
             ) : null}
             {isStreaming ? (
-              <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-1.5 py-0.5 text-[10px] text-emerald-400">
+              <span className="inline-flex items-center gap-1 rounded bg-emerald-500/10 px-1.5 py-0.5 text-3xs text-emerald-400">
                 <span className="size-1.5 rounded-full bg-emerald-400 animate-ping" />
                 生成中…
               </span>
@@ -104,7 +104,7 @@ export const ChatMessage = memo(function ChatMessage({ turn, isStreaming, onInsp
             <button
               type="button"
               onClick={() => onInspect(turn)}
-              className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] text-muted hover:text-foreground hover:bg-card border border-transparent hover:border-border"
+              className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1 rounded px-1.5 py-0.5 text-2xs text-muted hover:text-foreground hover:bg-card border border-transparent hover:border-border"
               title="在检查面板查看详细工具与上下文"
             >
               <PanelRight className="size-3" />

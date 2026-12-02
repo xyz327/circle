@@ -236,27 +236,27 @@ export function ModelSelect({ value, onChange, disabled }: ModelSelectProps) {
                 {value ? (
                   matched ? (
                     <div className="flex items-center gap-1.5 truncate">
-                      <span className="rounded bg-black/40 px-1.5 py-0.2 font-mono text-[10px] text-muted border border-border/50">
+                      <span className="rounded bg-black/40 px-1.5 py-0.2 font-mono text-3xs text-muted border border-border/50">
                         {matched.provider}
                       </span>
                       <span className="font-semibold text-foreground truncate">
                         {matched.name || matched.id}
                       </span>
                       {matched.reasoning ? (
-                        <span className="inline-flex items-center gap-0.5 rounded bg-amber-500/15 px-1 py-0.2 text-[9px] font-medium text-amber-400">
+                        <span className="inline-flex items-center gap-0.5 rounded bg-amber-500/15 px-1 py-0.2 text-3xs font-medium text-amber-400">
                           <Brain className="size-2.5" />
                           思考
                         </span>
                       ) : null}
                       {formatContext(matched.contextWindow) ? (
-                        <span className="text-[10px] text-muted/70">
+                        <span className="text-3xs text-muted/70">
                           {formatContext(matched.contextWindow)}
                         </span>
                       ) : null}
                     </div>
                   ) : (
                     <div className="flex items-center gap-1.5 truncate">
-                      <span className="rounded bg-emerald-500/15 px-1.5 py-0.2 text-[10px] text-emerald-400">
+                      <span className="rounded bg-emerald-500/15 px-1.5 py-0.2 text-3xs text-emerald-400">
                         自定义
                       </span>
                       <span className="font-mono text-foreground truncate">{value}</span>
@@ -309,7 +309,7 @@ export function ModelSelect({ value, onChange, disabled }: ModelSelectProps) {
           <Popover.Content
             align="start"
             sideOffset={4}
-            className="z-50 w-96 max-w-[92vw] overflow-hidden rounded-xl border border-border bg-[#121212] p-0 shadow-2xl text-xs text-foreground"
+            className="z-50 w-96 max-w-[92vw] overflow-hidden rounded-xl border border-border bg-sunken p-0 shadow-2xl text-xs text-foreground"
           >
             {/* Search and Header */}
             <div className="border-b border-border/70 p-2.5 space-y-2 bg-card/60">
@@ -341,10 +341,10 @@ export function ModelSelect({ value, onChange, disabled }: ModelSelectProps) {
               </div>
 
               {/* Grouping mode & Collapsible toolbar */}
-              <div className="flex items-center justify-between text-[11px] text-muted pt-0.5">
+              <div className="flex items-center justify-between text-2xs text-muted pt-0.5">
                 <div className="flex items-center gap-1.5">
                   {/* Group mode selector */}
-                  <div className="flex rounded bg-black/40 p-0.5 border border-border/50 text-[10px]">
+                  <div className="flex rounded bg-black/40 p-0.5 border border-border/50 text-3xs">
                     <button
                       type="button"
                       onClick={() => setGroupingMode("family")}
@@ -374,7 +374,7 @@ export function ModelSelect({ value, onChange, disabled }: ModelSelectProps) {
                   <button
                     type="button"
                     onClick={() => setOnlyReasoning(!onlyReasoning)}
-                    className={`flex items-center gap-1 rounded px-1.5 py-0.5 transition text-[10px] ${
+                    className={`flex items-center gap-1 rounded px-1.5 py-0.5 transition text-3xs ${
                       onlyReasoning
                         ? "bg-amber-500/20 text-amber-300 font-medium border border-amber-500/40"
                         : "bg-black/30 hover:bg-black/60 text-muted"
@@ -386,7 +386,7 @@ export function ModelSelect({ value, onChange, disabled }: ModelSelectProps) {
                 </div>
 
                 {/* Expand / Collapse all & Refresh */}
-                <div className="flex items-center gap-1 text-[10px]">
+                <div className="flex items-center gap-1 text-3xs">
                   <button
                     type="button"
                     onClick={expandAll}
@@ -436,7 +436,7 @@ export function ModelSelect({ value, onChange, disabled }: ModelSelectProps) {
                     <div className="font-semibold text-xs leading-none mb-1">
                       Pi 默认模型 (推荐)
                     </div>
-                    <div className="text-[10px] text-muted">
+                    <div className="text-3xs text-muted">
                       读取 ~/.pi/agent/settings.json：{defaultProvider || "auto"} /{" "}
                       {defaultModel || "auto"}
                     </div>
@@ -471,7 +471,7 @@ export function ModelSelect({ value, onChange, disabled }: ModelSelectProps) {
                         ) : null}
                       </div>
 
-                      <span className="rounded bg-black/40 px-1.5 py-0.2 text-[10px] font-mono text-muted/70">
+                      <span className="rounded bg-black/40 px-1.5 py-0.2 text-3xs font-mono text-muted/70">
                         {models.length}
                       </span>
                     </button>
@@ -500,18 +500,18 @@ export function ModelSelect({ value, onChange, disabled }: ModelSelectProps) {
                                     {m.name || m.id}
                                   </span>
                                   {m.reasoning ? (
-                                    <span className="inline-flex items-center gap-0.5 rounded bg-amber-500/15 px-1 py-0.2 text-[9px] font-medium text-amber-400">
+                                    <span className="inline-flex items-center gap-0.5 rounded bg-amber-500/15 px-1 py-0.2 text-3xs font-medium text-amber-400">
                                       <Brain className="size-2.5" />
                                       思考
                                     </span>
                                   ) : null}
                                   {ctx ? (
-                                    <span className="rounded bg-black/40 px-1 py-0.2 text-[9px] text-muted font-mono">
+                                    <span className="rounded bg-black/40 px-1 py-0.2 text-3xs text-muted font-mono">
                                       {ctx}
                                     </span>
                                   ) : null}
                                 </div>
-                                <div className="font-mono text-[10px] text-muted/70 truncate">
+                                <div className="font-mono text-3xs text-muted/70 truncate">
                                   {m.provider}/{m.id}
                                 </div>
                               </div>
@@ -652,7 +652,7 @@ export function FallbackModelSelect({
               key={`${item}-${index}`}
               className="inline-flex items-center gap-1.5 rounded-md border border-border/70 bg-card px-2 py-1 text-xs text-foreground font-mono"
             >
-              <span className="text-[10px] text-muted font-sans select-none">
+              <span className="text-3xs text-muted font-sans select-none">
                 #{index + 1}
               </span>
               <span className="font-semibold text-emerald-400">
@@ -695,7 +695,7 @@ export function FallbackModelSelect({
             <Popover.Content
               align="start"
               sideOffset={4}
-              className="z-50 w-88 max-w-[92vw] overflow-hidden rounded-xl border border-border bg-[#121212] p-0 shadow-2xl text-xs text-foreground"
+              className="z-50 w-88 max-w-[92vw] overflow-hidden rounded-xl border border-border bg-sunken p-0 shadow-2xl text-xs text-foreground"
             >
               {/* Header and Toolbar */}
               <div className="border-b border-border/70 p-2.5 space-y-2 bg-card/60">
@@ -726,8 +726,8 @@ export function FallbackModelSelect({
                   ) : null}
                 </div>
 
-                <div className="flex items-center justify-between text-[11px] text-muted">
-                  <div className="flex rounded bg-black/40 p-0.5 border border-border/50 text-[10px]">
+                <div className="flex items-center justify-between text-2xs text-muted">
+                  <div className="flex rounded bg-black/40 p-0.5 border border-border/50 text-3xs">
                     <button
                       type="button"
                       onClick={() => setGroupingMode("family")}
@@ -752,7 +752,7 @@ export function FallbackModelSelect({
                     </button>
                   </div>
 
-                  <div className="flex items-center gap-1 text-[10px]">
+                  <div className="flex items-center gap-1 text-3xs">
                     <button
                       type="button"
                       onClick={() => setCollapsedGroups(new Set())}
@@ -804,7 +804,7 @@ export function FallbackModelSelect({
                           )}
                           <span className="truncate text-foreground/90 font-medium">{groupName}</span>
                         </div>
-                        <span className="rounded bg-black/40 px-1.5 py-0.2 text-[10px] font-mono text-muted/70">
+                        <span className="rounded bg-black/40 px-1.5 py-0.2 text-3xs font-mono text-muted/70">
                           {models.length}
                         </span>
                       </button>
@@ -833,18 +833,18 @@ export function FallbackModelSelect({
                                       {m.name || m.id}
                                     </span>
                                     {m.reasoning ? (
-                                      <span className="inline-flex items-center gap-0.5 rounded bg-amber-500/15 px-1 py-0.2 text-[9px] text-amber-400">
+                                      <span className="inline-flex items-center gap-0.5 rounded bg-amber-500/15 px-1 py-0.2 text-3xs text-amber-400">
                                         <Brain className="size-2.5" />
                                         思考
                                       </span>
                                     ) : null}
                                   </div>
-                                  <div className="font-mono text-[10px] text-muted">
+                                  <div className="font-mono text-3xs text-muted">
                                     {m.provider}/{m.id}
                                   </div>
                                 </div>
                                 {isAdded ? (
-                                  <span className="text-[10px] text-muted shrink-0">已添加</span>
+                                  <span className="text-3xs text-muted shrink-0">已添加</span>
                                 ) : (
                                   <Plus className="size-3.5 text-muted shrink-0 ml-2" />
                                 )}

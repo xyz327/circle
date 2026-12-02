@@ -111,7 +111,7 @@ export function ToolPolicyForm({
                 <Icon className="size-3.5" />
                 {item.title}
               </div>
-              <p className="mt-1 text-[11px] text-muted leading-relaxed">{item.desc}</p>
+              <p className="mt-1 text-2xs text-muted leading-relaxed">{item.desc}</p>
             </button>
           );
         })}
@@ -147,7 +147,7 @@ export function ToolPolicyForm({
             <option value="unrestricted">放行：允许 echo、date 等普通命令</option>
             <option value="disabled">禁用 bash</option>
           </NativeSelect>
-          <p className="mt-1 text-[11px] text-muted/70">
+          <p className="mt-1 text-2xs text-muted/70">
             诊断模式拦截 rm、mv、mkdir 等变更类指令与写非临时文件的重定向。可写模式放行变更，但仍拒绝高危/远程命令，并拒绝写入下面的受保护目录。严格模式只允许 <code>.agents/skills/</code>、<code>skills/</code>、<code>.pi/agent/skills/</code> 下的脚本，管道后只能接只读过滤。保存后，已有会话的下一次命令按新策略判断。
           </p>
         </div>
@@ -167,7 +167,7 @@ export function ToolPolicyForm({
           placeholder="输入 echo、date、git 后回车。rm、curl、ssh 仍会被拒绝"
           aria-label="自定义放行命令"
         />
-        <p className="mt-1 text-[11px] text-muted/70">
+        <p className="mt-1 text-2xs text-muted/70">
           放行的是命令名，不是整段参数。诊断与严格模式都会认这份清单。rm、curl、ssh 等仍会被拒绝。
         </p>
       </div>
@@ -180,7 +180,7 @@ export function ToolPolicyForm({
           placeholder="输入 .circle/cases/、reports/*.md 后回车"
           aria-label="安全写入白名单路径"
         />
-        <p className="mt-1 text-[11px] text-muted/70">
+        <p className="mt-1 text-2xs text-muted/70">
           在排查或只读模式下允许写入/编辑的目录或文件规则（支持前缀或通配符，如 .circle/cases/、logs/*.log）。
         </p>
       </div>
@@ -193,7 +193,7 @@ export function ToolPolicyForm({
           placeholder="留空则继承工作区 / 全局配置的 protectedWritePaths"
           aria-label="受保护目录"
         />
-        <p className="mt-1 text-[11px] text-muted/70">
+        <p className="mt-1 text-2xs text-muted/70">
           可写模式下禁止对这些目录/文件做任何变更（支持前缀或通配符）。留空时继承工作区的 <code>.circle/config.json</code>，再没有则用全局 <code>~/.circle/config.json</code> 的 <code>protectedWritePaths</code>。这份清单本身在配置里，不写死在代码中。
         </p>
       </div>
@@ -209,7 +209,7 @@ export function ToolPolicyForm({
                   key={tool.id}
                   type="button"
                   onClick={() => toggleTool(tool.id)}
-                  className={`rounded-full border px-2.5 py-1 text-[11px] transition ${
+                  className={`rounded-full border px-2.5 py-1 text-2xs transition ${
                     on
                       ? "border-emerald-500/50 bg-emerald-500/10 text-emerald-300"
                       : "border-border/60 bg-black/20 text-muted hover:border-border"

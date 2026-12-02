@@ -110,7 +110,7 @@ export function Composer({ busy, onSend, onCancel, onSlashCommand }: ComposerPro
       {/* Slash command autocomplete bubble */}
       {showSlash ? (
         <div className="absolute bottom-full mb-2 w-72 overflow-hidden rounded-lg border border-border bg-card p-1.5 shadow-xl">
-          <div className="px-2 py-1 text-[11px] font-medium text-muted">快捷指令 (Slash commands)</div>
+          <div className="px-2 py-1 text-2xs font-medium text-muted">快捷指令 (Slash commands)</div>
           {SLASH_COMMANDS.map((item) => (
             <button
               key={item.cmd}
@@ -119,7 +119,7 @@ export function Composer({ busy, onSend, onCancel, onSlashCommand }: ComposerPro
               className="flex w-full items-center justify-between rounded px-2.5 py-1.5 text-left text-xs transition hover:bg-white/10"
             >
               <span className="font-mono font-semibold text-emerald-400">{item.cmd}</span>
-              <span className="text-[11px] text-muted">{item.desc}</span>
+              <span className="text-2xs text-muted">{item.desc}</span>
             </button>
           ))}
         </div>
@@ -141,7 +141,7 @@ export function Composer({ busy, onSend, onCancel, onSlashCommand }: ComposerPro
             <button
               type="button"
               onClick={() => setSendWithEnter(!sendWithEnter)}
-              className="flex items-center gap-1 text-[11px] text-muted/70 hover:text-muted transition"
+              className="flex items-center gap-1 text-2xs text-muted/70 hover:text-muted transition"
               title="切换发送快捷键"
             >
               <CornerDownLeft className="size-3" />

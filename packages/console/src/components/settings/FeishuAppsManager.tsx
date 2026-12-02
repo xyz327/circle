@@ -78,7 +78,7 @@ export function FeishuAppsManager({
       <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] lg:grid-cols-[340px_1fr] divide-y md:divide-y-0 md:divide-x divide-border/60 min-h-[540px]">
         
         {/* Left Column: Feishu Apps List */}
-        <div className="flex flex-col bg-[#0e0e0e]/50">
+        <div className="flex flex-col bg-sunken/50">
           {/* List Header */}
           <div className="flex items-center justify-between border-b border-border/60 p-3.5">
             <div className="flex items-center gap-2">
@@ -150,19 +150,19 @@ export function FeishuAppsManager({
                       </span>
                     </div>
 
-                    <span className="rounded bg-black/40 px-1.5 py-0.2 text-[9px] font-mono text-muted border border-border/50 shrink-0">
+                    <span className="rounded bg-black/40 px-1.5 py-0.2 text-3xs font-mono text-muted border border-border/50 shrink-0">
                       {app.domain === "lark" ? "Lark" : "Feishu"}
                     </span>
                   </div>
 
                   {/* Middle: Local ID & App ID */}
-                  <div className="space-y-0.5 text-[11px] font-mono text-muted/80">
+                  <div className="space-y-0.5 text-2xs font-mono text-muted/80">
                     <div className="flex items-center justify-between">
-                      <span className="text-muted/50 font-sans text-[10px]">短标识:</span>
+                      <span className="text-muted/50 font-sans text-3xs">短标识:</span>
                       <code className="text-foreground/80 truncate max-w-[160px]">{app.id}</code>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-muted/50 font-sans text-[10px]">App ID:</span>
+                      <span className="text-muted/50 font-sans text-3xs">App ID:</span>
                       <span className="truncate max-w-[160px]" title={app.appId}>
                         {app.appId || "未配置"}
                       </span>
@@ -170,7 +170,7 @@ export function FeishuAppsManager({
                   </div>
 
                   {/* Bottom: Binding count & Enabled status */}
-                  <div className="flex items-center justify-between border-t border-border/30 pt-1.5 mt-2 text-[10px]">
+                  <div className="flex items-center justify-between border-t border-border/30 pt-1.5 mt-2 text-3xs">
                     <span className="text-muted/70 flex items-center gap-1">
                       <GitFork className="size-2.5 text-muted/50" />
                       {bindingCount} 条群绑定
@@ -185,7 +185,7 @@ export function FeishuAppsManager({
           </div>
 
           {/* List Footer Callout */}
-          <div className="border-t border-border/60 p-3 text-[11px] text-muted/80 bg-black/20">
+          <div className="border-t border-border/60 p-3 text-2xs text-muted/80 bg-black/20">
             支持配置多个独立机器人，不同群聊可按需路由到不同机器人及工作区。
           </div>
         </div>
@@ -263,7 +263,7 @@ export function FeishuAppsManager({
                       onUpdateApp(currentIndex, { name: e.target.value })
                     }
                   />
-                  <p className="text-[11px] text-muted">
+                  <p className="text-2xs text-muted">
                     用于在控制台顶栏、侧边栏和会话卡片中直观识别此机器人。
                   </p>
                 </div>
@@ -279,7 +279,7 @@ export function FeishuAppsManager({
                       onUpdateApp(currentIndex, { id: e.target.value.trim() })
                     }
                   />
-                  <p className="text-[11px] text-muted">
+                  <p className="text-2xs text-muted">
                     用于会话 Key 隔离（如 <code>feishu:{currentApp.id}:dm_...</code>）。修改短标识会自动同步更新关联的群绑定与临时密钥。
                   </p>
                 </div>
@@ -297,7 +297,7 @@ export function FeishuAppsManager({
                     <option value="feishu">feishu (国内版 open.feishu.cn)</option>
                     <option value="lark">lark (海外版 open.larksuite.com)</option>
                   </NativeSelect>
-                  <p className="text-[11px] text-muted">
+                  <p className="text-2xs text-muted">
                     根据飞书开放平台应用注册所属站点选择，国内版通常选 feishu。
                   </p>
                 </div>
@@ -328,7 +328,7 @@ export function FeishuAppsManager({
                       onUpdateApp(currentIndex, { appId: e.target.value.trim() })
                     }
                   />
-                  <p className="text-[11px] text-muted">
+                  <p className="text-2xs text-muted">
                     飞书开放平台应用「凭证与基础信息」中的 App ID。
                   </p>
                 </div>
@@ -337,12 +337,12 @@ export function FeishuAppsManager({
                   <div className="flex items-center justify-between">
                     <Label htmlFor="app-secret">飞书 App Secret</Label>
                     {currentApp.appSecretSet ? (
-                      <span className="text-[10px] text-emerald-400 font-medium flex items-center gap-1">
+                      <span className="text-3xs text-emerald-400 font-medium flex items-center gap-1">
                         <CheckCircle2 className="size-3" />
                         已在服务端加密保存
                       </span>
                     ) : (
-                      <span className="text-[10px] text-amber-400 font-medium flex items-center gap-1">
+                      <span className="text-3xs text-amber-400 font-medium flex items-center gap-1">
                         <AlertCircle className="size-3" />
                         尚未配置
                       </span>
@@ -376,7 +376,7 @@ export function FeishuAppsManager({
                       )}
                     </button>
                   </div>
-                  <p className="text-[11px] text-muted">
+                  <p className="text-2xs text-muted">
                     留空表示继续使用服务端当前已保存的密钥；输入新值将替换原有密钥。
                   </p>
                 </div>
@@ -387,7 +387,7 @@ export function FeishuAppsManager({
                     <KeyRound className="size-3.5 text-emerald-400" />
                     <span>应用接入就绪检测</span>
                   </div>
-                  <div className="space-y-2 text-[11px]">
+                  <div className="space-y-2 text-2xs">
                     <div className="flex items-center justify-between">
                       <span className="text-muted">App ID 状态:</span>
                       {currentApp.appId ? (

@@ -63,7 +63,7 @@ export function PiView() {
         <div>
           <div className="flex items-center gap-2">
             <Cpu className="size-5 text-emerald-400" />
-            <PageTitle>Pi 引擎能力管理台 (Pi Agent Console)</PageTitle>
+            <PageTitle>Pi 引擎</PageTitle>
           </div>
           <PageLede>
             线上问题排查与诊断专属控制台 · 全面掌控 Pi SDK 推理引擎、排查扩展插件包、安全只读/处置权限与 MCP 探针服务。
@@ -97,14 +97,14 @@ export function PiView() {
               <HardDrive className="size-3.5 text-emerald-400" />
               Agent 运行目录
             </span>
-            <span className="rounded bg-black/40 px-1.5 py-0.5 text-[10px] text-muted border border-border/50">
+            <span className="rounded bg-black/40 px-1.5 py-0.5 text-3xs text-muted border border-border/50">
               SDK 嵌入
             </span>
           </div>
-          <code className="block font-mono text-[11px] text-foreground/90 truncate bg-black/30 p-1.5 rounded select-all">
+          <code className="block font-mono text-2xs text-foreground/90 truncate bg-black/30 p-1.5 rounded select-all">
             {snap?.agentDir || "~/.pi/agent"}
           </code>
-          <div className="text-[10px] text-muted truncate">
+          <div className="text-3xs text-muted truncate">
             自定义模型: {snap?.modelsJsonPath || "~/.pi/agent/models.json"}
           </div>
         </div>
@@ -116,14 +116,14 @@ export function PiView() {
               <Sparkles className="size-3.5 text-emerald-400" />
               当前默认模型
             </span>
-            <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-[9px] py-0 px-1.5">
+            <Badge className="bg-emerald-500/10 text-emerald-400 border-emerald-500/30 text-3xs py-0 px-1.5">
               {snap?.defaultProvider || "未配置"}
             </Badge>
           </div>
           <div className="font-mono text-xs font-bold text-foreground truncate">
             {snap?.defaultModel || "auto"}
           </div>
-          <div className="text-[10px] text-muted flex items-center gap-1">
+          <div className="text-3xs text-muted flex items-center gap-1">
             <span>思考深度:</span>
             <span className="text-emerald-400 font-mono">
               {snap?.defaultThinkingLevel || "medium"}
@@ -138,22 +138,22 @@ export function PiView() {
               <Globe className="size-3.5 text-emerald-400" />
               自定义 Provider 与 MCP
             </span>
-            <span className="text-[10px] text-muted font-mono">
+            <span className="text-3xs text-muted font-mono">
               {customProvidersCount + mcpCount} 项
             </span>
           </div>
           <div className="flex items-center gap-2 pt-0.5">
             <div className="text-xs">
               <span className="text-foreground font-semibold">{customProvidersCount}</span>{" "}
-              <span className="text-[10px] text-muted">自定义 Provider</span>
+              <span className="text-3xs text-muted">自定义 Provider</span>
             </div>
             <span className="text-muted/40">·</span>
             <div className="text-xs">
               <span className="text-foreground font-semibold">{mcpCount}</span>{" "}
-              <span className="text-[10px] text-muted">MCP 服务</span>
+              <span className="text-3xs text-muted">MCP 服务</span>
             </div>
           </div>
-          <div className="text-[10px] text-muted truncate">
+          <div className="text-3xs text-muted truncate">
             直连第三方 OpenAI 端点与本地服务
           </div>
         </div>
@@ -165,18 +165,18 @@ export function PiView() {
               <Wrench className="size-3.5 text-sky-400" />
               技能与工具策略
             </span>
-            <Badge className="bg-sky-500/10 text-sky-400 border-sky-500/30 text-[9px] py-0 px-1.5">
+            <Badge className="bg-sky-500/10 text-sky-400 border-sky-500/30 text-3xs py-0 px-1.5">
               审批卡片生效
             </Badge>
           </div>
           <div className="text-xs font-mono">
             <span className="text-foreground font-semibold">{skillsCount}</span>{" "}
-            <span className="text-[10px] text-muted">Skills</span>
+            <span className="text-3xs text-muted">Skills</span>
             <span className="text-muted/40 mx-1">·</span>
             <span className="text-emerald-400 font-semibold">{toolsCount}</span>{" "}
-            <span className="text-[10px] text-muted">核心工具</span>
+            <span className="text-3xs text-muted">核心工具</span>
           </div>
-          <div className="text-[10px] text-muted truncate">
+          <div className="text-3xs text-muted truncate">
             飞书私聊审批 · 群聊自动安全隔离
           </div>
         </div>
@@ -212,7 +212,7 @@ export function PiView() {
               <span>{item.label}</span>
               {"count" in item && item.count !== undefined ? (
                 <span
-                  className={`rounded-full px-1.5 py-0.2 text-[10px] font-mono ${
+                  className={`rounded-full px-1.5 py-0.2 text-3xs font-mono ${
                     isActive ? "bg-emerald-500/20 text-emerald-400" : "bg-black/40 text-muted"
                   }`}
                 >

@@ -220,12 +220,12 @@ export function Sidebar() {
             <div className="flex items-center justify-between font-medium leading-none mb-1 text-foreground/90">
               <span className="truncate" title={intentTitle}>{intentTitle}</span>
               {row.updatedAt || row.createdAt ? (
-                <span className="text-[10px] text-muted/60 font-mono shrink-0 ml-1">
+                <span className="text-3xs text-muted/60 font-mono shrink-0 ml-1">
                   {formatTimeAgo(row.updatedAt || row.createdAt)}
                 </span>
               ) : null}
             </div>
-            <div className="flex items-center gap-1.5 text-[10px] text-muted/70">
+            <div className="flex items-center gap-1.5 text-3xs text-muted/70">
               {groupBy === "project" ? (
                 <span className="flex items-center gap-1 truncate max-w-[130px]" title={originLabel}>
                   {isGroup ? (
@@ -246,7 +246,7 @@ export function Sidebar() {
         </div>
 
         {row.queued && row.queued > 0 ? (
-          <span className="ml-1 shrink-0 rounded bg-amber-500/15 px-1 py-0.2 text-[9px] font-semibold text-amber-400">
+          <span className="ml-1 shrink-0 rounded bg-amber-500/15 px-1 py-0.2 text-3xs font-semibold text-amber-400">
             {row.queued}
           </span>
         ) : null}
@@ -255,7 +255,7 @@ export function Sidebar() {
   };
 
   return (
-    <aside className="flex h-full w-72 shrink-0 flex-col border-r border-border bg-[#0f0f0f] text-foreground select-none">
+    <aside className="flex h-full w-72 shrink-0 flex-col border-r border-border bg-sidebar text-foreground select-none">
       {/* Top Search & Actions */}
       <div className="border-b border-border/60 p-2.5 space-y-2">
         <div className="flex items-center justify-between px-1">
@@ -264,12 +264,12 @@ export function Sidebar() {
             <span className="text-xs font-semibold uppercase tracking-wider text-muted/90">
               会话列表
             </span>
-            <span className="text-[11px] text-muted/60">({filtered.length})</span>
+            <span className="text-2xs text-muted/60">({filtered.length})</span>
           </div>
 
           <div className="flex items-center gap-1.5">
             {/* GroupBy Switcher */}
-            <div className="flex items-center rounded-md bg-black/40 p-0.5 border border-border/50 text-[10px]">
+            <div className="flex items-center rounded-md bg-black/40 p-0.5 border border-border/50 text-3xs">
               <button
                 type="button"
                 onClick={() => handleSetGroupBy("channel")}
@@ -313,7 +313,7 @@ export function Sidebar() {
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex items-center gap-1 rounded-lg bg-black/40 p-1 text-[11px]">
+        <div className="flex items-center gap-1 rounded-lg bg-black/40 p-1 text-2xs">
           <button
             type="button"
             onClick={() => setFilterType("all")}
@@ -332,7 +332,7 @@ export function Sidebar() {
           >
             运行中
             {runningCount > 0 ? (
-              <span className="ml-0.5 text-[10px] text-emerald-400 font-bold">({runningCount})</span>
+              <span className="ml-0.5 text-3xs text-emerald-400 font-bold">({runningCount})</span>
             ) : null}
           </button>
           <button
@@ -344,7 +344,7 @@ export function Sidebar() {
           >
             排队
             {queuedCount > 0 ? (
-              <span className="ml-0.5 text-[10px] text-amber-400 font-bold">({queuedCount})</span>
+              <span className="ml-0.5 text-3xs text-amber-400 font-bold">({queuedCount})</span>
             ) : null}
           </button>
           <button
@@ -402,12 +402,12 @@ export function Sidebar() {
                     <button
                       type="button"
                       onClick={() => toggleWorkspace(group.id)}
-                      className="flex w-full items-center justify-between px-2 py-1 text-[11px] font-medium text-muted/70 hover:text-muted"
+                      className="flex w-full items-center justify-between px-2 py-1 text-2xs font-medium text-muted/70 hover:text-muted"
                     >
                       <div className="flex items-center gap-1.5 truncate">
                         <FolderGit2 className="size-3 text-emerald-400 shrink-0" />
                         <span className="truncate text-foreground/90 font-medium">{group.name}</span>
-                        <span className="text-[10px] text-muted/50 font-mono">({group.sessions.length})</span>
+                        <span className="text-3xs text-muted/50 font-mono">({group.sessions.length})</span>
                       </div>
                       <ChevronDown
                         className={`size-3 shrink-0 transition-transform ${isOpen ? "" : "-rotate-90"}`}
@@ -429,7 +429,7 @@ export function Sidebar() {
                   <button
                     type="button"
                     onClick={() => setOpenStdio(!openStdio)}
-                    className="flex w-full items-center justify-between px-2 py-1 text-[11px] font-medium text-muted/70 hover:text-muted"
+                    className="flex w-full items-center justify-between px-2 py-1 text-2xs font-medium text-muted/70 hover:text-muted"
                   >
                     <div className="flex items-center gap-1.5">
                       <Terminal className="size-3 text-muted" />
@@ -447,12 +447,12 @@ export function Sidebar() {
                   <button
                     type="button"
                     onClick={() => setOpenDm(!openDm)}
-                    className="flex w-full items-center justify-between px-2 py-1 text-[11px] font-medium text-muted/70 hover:text-muted"
+                    className="flex w-full items-center justify-between px-2 py-1 text-2xs font-medium text-muted/70 hover:text-muted"
                   >
                     <div className="flex items-center gap-1.5">
                       <User className="size-3 text-muted" />
                       <span>飞书私聊</span>
-                      <span className="text-[10px] text-muted/50">({dmSessions.length})</span>
+                      <span className="text-3xs text-muted/50">({dmSessions.length})</span>
                     </div>
                     <ChevronDown className={`size-3 transition-transform ${openDm ? "" : "-rotate-90"}`} />
                   </button>
@@ -466,12 +466,12 @@ export function Sidebar() {
                   <button
                     type="button"
                     onClick={() => setOpenGroup(!openGroup)}
-                    className="flex w-full items-center justify-between px-2 py-1 text-[11px] font-medium text-muted/70 hover:text-muted"
+                    className="flex w-full items-center justify-between px-2 py-1 text-2xs font-medium text-muted/70 hover:text-muted"
                   >
                     <div className="flex items-center gap-1.5">
                       <Users className="size-3 text-muted" />
                       <span>飞书群聊</span>
-                      <span className="text-[10px] text-muted/50">({groupSessions.length})</span>
+                      <span className="text-3xs text-muted/50">({groupSessions.length})</span>
                     </div>
                     <ChevronDown className={`size-3 transition-transform ${openGroup ? "" : "-rotate-90"}`} />
                   </button>
@@ -482,7 +482,7 @@ export function Sidebar() {
               {/* Other */}
               {otherSessions.length > 0 ? (
                 <div>
-                  <div className="px-2 py-1 text-[11px] font-medium text-muted/70">其他会话</div>
+                  <div className="px-2 py-1 text-2xs font-medium text-muted/70">其他会话</div>
                   <div className="mt-1 space-y-0.5">{otherSessions.map(renderSessionItem)}</div>
                 </div>
               ) : null}

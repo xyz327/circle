@@ -59,13 +59,13 @@ export function DiffViewer({ oldText = "", newText = "", diffText, filePath }: D
   }
 
   return (
-    <div className="overflow-hidden rounded-md border border-border/60 bg-[#0d0d0d] font-mono text-xs">
-      <div className="flex items-center justify-between border-b border-border/40 bg-card/40 px-3 py-1.5 text-[11px] text-muted">
+    <div className="overflow-hidden rounded-md border border-border/60 bg-inset font-mono text-xs">
+      <div className="flex items-center justify-between border-b border-border/40 bg-card/40 px-3 py-1.5 text-2xs text-muted">
         <div className="flex items-center gap-2">
           {filePath ? <span className="font-semibold text-foreground/90">{filePath}</span> : <span>Diff</span>}
-          <div className="flex items-center gap-1.5 text-[10px]">
+          <div className="flex items-center gap-1.5 text-3xs">
             {stats.added > 0 ? <span className="text-emerald-400 font-medium">+{stats.added}</span> : null}
-            {stats.removed > 0 ? <span className="text-rose-400 font-medium">-{stats.removed}</span> : null}
+            {stats.removed > 0 ? <span className="text-destructive font-medium">-{stats.removed}</span> : null}
           </div>
         </div>
         <button
@@ -83,7 +83,7 @@ export function DiffViewer({ oldText = "", newText = "", diffText, filePath }: D
           const bg = part.added
             ? "bg-emerald-950/30 text-emerald-300"
             : part.removed
-            ? "bg-rose-950/30 text-rose-300"
+            ? "bg-destructive/15 text-destructive"
             : "text-muted/80";
           const sign = part.added ? "+" : part.removed ? "-" : " ";
 
